@@ -4,9 +4,9 @@ import pandas as pd
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
-SOURCE_CSV = PROJECT_DIR / "india_electricity_access.csv"
-CLEANED_CSV = PROJECT_DIR / "india_electricity_access_cleaned.csv"
-CLEANED_PARQUET = PROJECT_DIR / "india_electricity_access_cleaned.parquet"
+SOURCE_CSV = PROJECT_DIR / "india-electricity-access.csv"
+CLEANED_CSV = PROJECT_DIR / "india-electricity-access-cleaned.csv"
+CLEANED_PARQUET = PROJECT_DIR / "india-electricity-access-cleaned.parquet"
 FIRST_YEAR = 2000
 
 INDICATOR_LABELS = pd.DataFrame(

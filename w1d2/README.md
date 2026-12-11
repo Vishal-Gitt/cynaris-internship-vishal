@@ -8,12 +8,12 @@ From the repository root in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r .\w1d2\requirements.txt
-.\.venv\Scripts\python.exe .\w1d2\pandas_analysis.py
+.\.venv\Scripts\python.exe .\w1d2\pandas-analysis.py
 ```
 
 The script prints the input shape, column types, and first ten rows. It keeps valid observations from 2000 onward, joins readable population labels to their indicator codes, and shows summary statistics and a year-by-group pivot. Group means give equal weight to each available annual observation.
 
-The script exports the same cleaned table as CSV and Snappy-compressed Parquet, then compares their sizes in bytes. The size comparison applies to this dataset and these settings. `pandas_output.ipynb` contains the output of an executed notebook cell.
+The script exports the same cleaned table as CSV and Snappy-compressed Parquet, then compares their sizes in bytes. The size comparison applies to this dataset and these settings. `pandas-output.ipynb` contains the output of an executed notebook cell.
 
 ## Data source
 
