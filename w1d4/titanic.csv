@@ -1,0 +1,1310 @@
+pclass,survived,age,sibsp,parch,fare,sex,embarked,cabin,home_destination
+1,1,29.0,0,0,211.3375,female,S,B5,"St Louis, MO"
+1,1,0.9167,1,2,151.55,male,S,C22 C26,"Montreal, PQ / Chesterville, ON"
+1,0,2.0,1,2,151.55,female,S,C22 C26,"Montreal, PQ / Chesterville, ON"
+1,0,30.0,1,2,151.55,male,S,C22 C26,"Montreal, PQ / Chesterville, ON"
+1,0,25.0,1,2,151.55,female,S,C22 C26,"Montreal, PQ / Chesterville, ON"
+1,1,48.0,0,0,26.55,male,S,E12,"New York, NY"
+1,1,63.0,1,0,77.9583,female,S,D7,"Hudson, NY"
+1,0,39.0,0,0,0.0,male,S,A36,"Belfast, NI"
+1,1,53.0,2,0,51.4792,female,S,C101,"Bayside, Queens, NY"
+1,0,71.0,0,0,49.5042,male,C,,"Montevideo, Uruguay"
+1,0,47.0,1,0,227.525,male,C,C62 C64,"New York, NY"
+1,1,18.0,1,0,227.525,female,C,C62 C64,"New York, NY"
+1,1,24.0,0,0,69.3,female,C,B35,"Paris, France"
+1,1,26.0,0,0,78.85,female,S,,
+1,1,80.0,0,0,30.0,male,S,A23,"Hessle, Yorks"
+1,0,,0,0,25.925,male,S,,"New York, NY"
+1,0,24.0,0,1,247.5208,male,C,B58 B60,"Montreal, PQ"
+1,1,50.0,0,1,247.5208,female,C,B58 B60,"Montreal, PQ"
+1,1,32.0,0,0,76.2917,female,C,D15,
+1,0,36.0,0,0,75.2417,male,C,C6,"Winnipeg, MN"
+1,1,37.0,1,1,52.5542,male,S,D35,"New York, NY"
+1,1,47.0,1,1,52.5542,female,S,D35,"New York, NY"
+1,1,26.0,0,0,30.0,male,C,C148,"New York, NY"
+1,1,42.0,0,0,227.525,female,C,,
+1,1,29.0,0,0,221.7792,female,S,C97,
+1,0,25.0,0,0,26.0,male,C,,"San Francisco, CA"
+1,1,25.0,1,0,91.0792,male,C,B49,"Dowagiac, MI"
+1,1,19.0,1,0,91.0792,female,C,B49,"Dowagiac, MI"
+1,1,35.0,0,0,135.6333,female,S,C99,
+1,1,28.0,0,0,26.55,male,S,C52,"Stockholm, Sweden / Washington, DC"
+1,0,45.0,0,0,35.5,male,S,T,"Trenton, NJ"
+1,1,40.0,0,0,31.0,male,C,A31,"Glen Ridge, NJ"
+1,1,30.0,0,0,164.8667,female,S,C7,"Youngstown, OH"
+1,1,58.0,0,0,26.55,female,S,C103,"Birkdale, England Cleveland, Ohio"
+1,0,42.0,0,0,26.55,male,S,D22,"London / Winnipeg, MB"
+1,1,45.0,0,0,262.375,female,C,,"Cooperstown, NY"
+1,1,22.0,0,1,55.0,female,S,E33,"St Leonards-on-Sea, England Ohio"
+1,1,,0,0,26.55,male,S,,"Los Angeles, CA"
+1,0,41.0,0,0,30.5,male,S,A21,"Pomeroy, WA"
+1,0,48.0,0,0,50.4958,male,C,B10,"Omaha, NE"
+1,0,,0,0,39.6,male,C,,"Philadelphia, PA"
+1,1,44.0,0,0,27.7208,female,C,B4,"Denver, CO"
+1,1,59.0,2,0,51.4792,female,S,C101,"Belmont, MA"
+1,1,60.0,0,0,76.2917,female,C,D15,"Philadelphia, PA"
+1,1,41.0,0,0,134.5,female,C,E40,
+1,0,45.0,0,0,26.55,male,S,B38,"Washington, DC"
+1,0,,0,0,31.0,male,S,,
+1,1,42.0,0,0,26.2875,male,S,E24,"New York, NY"
+1,1,53.0,0,0,27.4458,female,C,,"Washington, DC"
+1,1,36.0,0,1,512.3292,male,C,B51 B53 B55,"Austria-Hungary / Germantown, Philadelphia, PA"
+1,1,58.0,0,1,512.3292,female,C,B51 B53 B55,"Germantown, Philadelphia, PA"
+1,0,33.0,0,0,5.0,male,S,B51 B53 B55,"New York, NY"
+1,0,28.0,0,0,47.1,male,S,,"Montevideo, Uruguay"
+1,0,17.0,0,0,47.1,male,S,,"Montevideo, Uruguay"
+1,1,11.0,1,2,120.0,male,S,B96 B98,"Bryn Mawr, PA"
+1,1,14.0,1,2,120.0,female,S,B96 B98,"Bryn Mawr, PA"
+1,1,36.0,1,2,120.0,male,S,B96 B98,"Bryn Mawr, PA"
+1,1,36.0,1,2,120.0,female,S,B96 B98,"Bryn Mawr, PA"
+1,0,49.0,0,0,26.0,male,S,,"Ascot, Berkshire / Rochester, NY"
+1,1,,0,0,27.7208,female,C,,"New York, NY"
+1,0,36.0,1,0,78.85,male,S,C46,"Little Onn Hall, Staffs"
+1,1,76.0,1,0,78.85,female,S,C46,"Little Onn Hall, Staffs"
+1,0,46.0,1,0,61.175,male,S,E31,"Amenia, ND"
+1,1,47.0,1,0,61.175,female,S,E31,"Amenia, ND"
+1,1,27.0,1,0,53.1,male,S,E8,"New York, NY / Ithaca, NY"
+1,1,33.0,1,0,53.1,female,S,E8,"New York, NY / Ithaca, NY"
+1,1,36.0,0,0,262.375,female,C,B61,
+1,1,30.0,0,0,86.5,female,S,B77,"London, England"
+1,1,45.0,0,0,29.7,male,C,A9,"Paris, France"
+1,1,,0,1,55.0,female,S,E33,"St Leonards-on-Sea, England Ohio"
+1,0,,0,0,0.0,male,S,,"Liverpool, England / Belfast"
+1,0,27.0,1,0,136.7792,male,C,C89,"Los Angeles, CA"
+1,1,26.0,1,0,136.7792,female,C,C89,"Los Angeles, CA"
+1,1,22.0,0,0,151.55,female,S,,
+1,0,,0,0,52.0,male,S,A14,"Stoughton, MA"
+1,0,47.0,0,0,25.5875,male,S,E58,"Victoria, BC"
+1,1,39.0,1,1,83.1583,female,C,E49,"Lakewood, NJ"
+1,0,37.0,1,1,83.1583,male,C,E52,"Lakewood, NJ"
+1,1,64.0,0,2,83.1583,female,C,E45,"Lakewood, NJ"
+1,1,55.0,2,0,25.7,female,S,C101,"New York, NY"
+1,0,,0,0,26.55,male,S,,"Roachdale, IN"
+1,0,70.0,1,1,71.0,male,S,B22,"Milwaukee, WI"
+1,1,36.0,0,2,71.0,female,S,B22,"Milwaukee, WI"
+1,1,64.0,1,1,26.55,female,S,B26,"Milwaukee, WI"
+1,0,39.0,1,0,71.2833,male,C,C85,"New York, NY"
+1,1,38.0,1,0,71.2833,female,C,C85,"New York, NY"
+1,1,51.0,0,0,26.55,male,S,E17,"Lima, Peru"
+1,1,27.0,0,0,30.5,male,S,,"Philadelphia, PA"
+1,1,33.0,0,0,151.55,female,S,,
+1,0,31.0,1,0,52.0,male,S,B71,"Montreal, PQ"
+1,1,27.0,1,2,52.0,female,S,B71,"Montreal, PQ"
+1,1,31.0,1,0,57.0,male,S,B20,"Calgary, AB"
+1,1,17.0,1,0,57.0,female,S,B20,"Calgary, AB"
+1,1,53.0,1,1,81.8583,male,S,A34,"San Francisco, CA"
+1,1,4.0,0,2,81.8583,male,S,A34,"San Francisco, CA"
+1,1,54.0,1,1,81.8583,female,S,A34,"San Francisco, CA"
+1,0,50.0,1,0,106.425,male,C,C86,"Deephaven, MN / Cedar Rapids, IA"
+1,1,27.0,1,1,247.5208,female,C,B58 B60,"Montreal, PQ"
+1,1,48.0,1,0,106.425,female,C,C86,"Deephaven, MN / Cedar Rapids, IA"
+1,1,48.0,1,0,39.6,female,C,A16,London / Paris
+1,1,49.0,1,0,56.9292,male,C,A20,London / Paris
+1,0,39.0,0,0,29.7,male,C,A18,"Philadelphia, PA"
+1,1,23.0,0,1,83.1583,female,C,C54,"Mt Airy, Philadelphia, PA"
+1,1,38.0,0,0,227.525,female,C,C45,"New York, NY"
+1,1,54.0,1,0,78.2667,female,C,D20,"Brookline, MA"
+1,0,36.0,0,0,31.6792,female,C,A29,"New York, NY"
+1,0,,0,0,221.7792,male,S,C95,
+1,1,,0,0,31.6833,female,S,,"New York, NY"
+1,1,,0,0,110.8833,female,C,,
+1,1,36.0,0,0,26.3875,male,S,E25,"Brooklyn, NY"
+1,0,30.0,0,0,27.75,male,C,C111,"New York, NY"
+1,1,24.0,3,2,263.0,female,S,C23 C25 C27,"Winnipeg, MB"
+1,1,28.0,3,2,263.0,female,S,C23 C25 C27,"Winnipeg, MB"
+1,1,23.0,3,2,263.0,female,S,C23 C25 C27,"Winnipeg, MB"
+1,0,19.0,3,2,263.0,male,S,C23 C25 C27,"Winnipeg, MB"
+1,0,64.0,1,4,263.0,male,S,C23 C25 C27,"Winnipeg, MB"
+1,1,60.0,1,4,263.0,female,S,C23 C25 C27,"Winnipeg, MB"
+1,1,30.0,0,0,56.9292,female,C,E36,
+1,0,,0,0,26.55,male,S,D34,"Westcliff-on-Sea, Essex"
+1,1,50.0,2,0,133.65,male,S,,"New York, NY"
+1,1,43.0,1,0,27.7208,male,C,D40,"New York, NY"
+1,1,,1,0,133.65,female,S,,"New York, NY"
+1,1,22.0,0,2,49.5,female,C,B39,"Zurich, Switzerland"
+1,1,60.0,1,1,79.2,male,C,B41,"Zurich, Switzerland"
+1,1,48.0,1,1,79.2,female,C,B41,"Zurich, Switzerland"
+1,0,,0,0,0.0,male,S,B102,
+1,0,37.0,1,0,53.1,male,S,C123,"Scituate, MA"
+1,1,35.0,1,0,53.1,female,S,C123,"Scituate, MA"
+1,0,47.0,0,0,38.5,male,S,E63,"St Anne's-on-Sea, Lancashire"
+1,1,35.0,0,0,211.5,female,C,C130,
+1,1,22.0,0,1,59.4,female,C,,"New York, NY"
+1,1,45.0,0,1,59.4,female,C,,"New York, NY"
+1,0,24.0,0,0,79.2,male,C,B86,
+1,1,49.0,1,0,89.1042,male,C,C92,"Paris, France / New York, NY"
+1,1,,1,0,89.1042,female,C,C92,"Paris, France / New York, NY"
+1,0,71.0,0,0,34.6542,male,C,A5,"New York, NY"
+1,1,53.0,0,0,28.5,male,C,C51,"Washington, DC"
+1,1,19.0,0,0,30.0,female,S,B42,"Greenwich, CT"
+1,0,38.0,0,1,153.4625,male,S,C91,"Winnipeg, MB"
+1,1,58.0,0,1,153.4625,female,S,C125,"Greenwich, CT"
+1,1,23.0,0,1,63.3583,male,C,D10 D12,"New York, NY"
+1,1,45.0,0,1,63.3583,female,C,D10 D12,"New York, NY"
+1,0,46.0,0,0,79.2,male,C,B82 B84,"New York, NY"
+1,1,25.0,1,0,55.4417,male,C,E50,"Brooklyn, NY"
+1,1,25.0,1,0,55.4417,female,C,E50,"Brooklyn, NY"
+1,1,48.0,1,0,76.7292,male,C,D33,"New York, NY"
+1,1,49.0,1,0,76.7292,female,C,D33,"New York, NY"
+1,0,,0,0,42.4,male,S,,
+1,0,45.0,1,0,83.475,male,S,C83,"New York, NY"
+1,1,35.0,1,0,83.475,female,S,C83,"New York, NY"
+1,0,40.0,0,0,0.0,male,S,B94,
+1,1,27.0,0,0,76.7292,male,C,D49,
+1,1,,0,0,30.0,male,S,D45,"Kingston, Surrey"
+1,1,24.0,0,0,83.1583,female,C,C54,"New York, NY"
+1,0,55.0,1,1,93.5,male,S,B69,"Montreal, PQ"
+1,1,52.0,1,1,93.5,female,S,B69,"Montreal, PQ"
+1,0,42.0,0,0,42.5,male,S,B11,London / Middlesex
+1,0,,0,0,51.8625,male,S,E46,"Brighton, MA"
+1,0,55.0,0,0,50.0,male,S,C39,London / Birmingham
+1,1,16.0,0,1,57.9792,female,C,B18,"Chicago, IL"
+1,1,44.0,0,1,57.9792,female,C,B18,"Chicago, IL"
+1,1,51.0,1,0,77.9583,female,S,D11,"Hudson, NY"
+1,0,42.0,1,0,52.0,male,S,,"New York, NY"
+1,1,35.0,1,0,52.0,female,S,,"New York, NY"
+1,1,35.0,0,0,26.55,male,C,,"Indianapolis, IN"
+1,1,38.0,1,0,90.0,male,S,C93,"New York, NY /  Stamford CT"
+1,0,,0,0,30.6958,male,C,,"New York, NY"
+1,1,35.0,1,0,90.0,female,S,C93,"New York, NY /  Stamford CT"
+1,1,38.0,0,0,80.0,female,,B28,
+1,0,50.0,0,0,28.7125,female,C,C49,"Paris, France New York, NY"
+1,1,49.0,0,0,0.0,male,S,B52 B54 B56,Liverpool
+1,0,46.0,0,0,26.0,male,S,,"Bennington, VT"
+1,0,50.0,0,0,26.0,male,S,E60,London
+1,0,32.5,0,0,211.5,male,C,C132,
+1,0,58.0,0,0,29.7,male,C,B37,"Buffalo, NY"
+1,0,41.0,1,0,51.8625,male,S,D21,"Southington / Noank, CT"
+1,1,,1,0,51.8625,female,S,D21,"Southington / Noank, CT"
+1,1,42.0,1,0,52.5542,male,S,D19,"Boston, MA"
+1,1,45.0,1,0,52.5542,female,S,D19,"Boston, MA"
+1,0,,0,0,26.55,male,S,C124,"Portland, OR"
+1,1,39.0,0,0,211.3375,female,S,,
+1,1,49.0,0,0,25.9292,female,S,D17,"New York, NY"
+1,1,30.0,0,0,106.425,female,C,,
+1,1,35.0,0,0,512.3292,male,C,B101,
+1,0,,0,0,27.7208,male,C,,"Chicago, IL"
+1,0,42.0,0,0,26.55,male,S,,"Stockholm, Sweden"
+1,1,55.0,0,0,27.7208,female,C,,"Stockholm, Sweden"
+1,1,16.0,0,1,39.4,female,S,D28,"Paris, France"
+1,1,51.0,0,1,39.4,female,S,D28,"Paris, France"
+1,0,29.0,0,0,30.0,male,S,D6,"Springfield, MA"
+1,1,21.0,0,0,77.9583,female,S,D9,"Hudson, NY"
+1,0,30.0,0,0,45.5,male,S,,"London / New York, NY"
+1,1,58.0,0,0,146.5208,female,C,B80,
+1,1,15.0,0,1,211.3375,female,S,B5,"St Louis, MO"
+1,0,30.0,0,0,26.0,male,S,C106,"Brockton, MA"
+1,1,16.0,0,0,86.5,female,S,B79,
+1,1,,0,0,29.7,male,C,C47,"Paris, France"
+1,0,19.0,1,0,53.1,male,S,D30,"New York, NY"
+1,1,18.0,1,0,53.1,female,S,D30,"New York, NY"
+1,1,24.0,0,0,49.5042,female,C,C90,"Belgium  Montreal, PQ"
+1,0,46.0,0,0,75.2417,male,C,C6,"Vancouver, BC"
+1,0,54.0,0,0,51.8625,male,S,E46,"Dorchester, MA"
+1,1,36.0,0,0,26.2875,male,S,E25,"Philadelphia, PA"
+1,0,28.0,1,0,82.1708,male,C,,"New York, NY"
+1,1,,1,0,82.1708,female,C,,"New York, NY"
+1,0,65.0,0,0,26.55,male,S,E38,"East Bridgewater, MA"
+1,0,44.0,2,0,90.0,male,Q,C78,"Fond du Lac, WI"
+1,1,33.0,1,0,90.0,female,Q,C78,"Green Bay, WI"
+1,1,37.0,1,0,90.0,female,Q,C78,"Fond du Lac, WI"
+1,1,30.0,1,0,57.75,male,C,C78,"New York, NY"
+1,0,55.0,0,0,30.5,male,S,C30,"Montreal, PQ"
+1,0,47.0,0,0,42.4,male,S,,"Washington, DC"
+1,0,37.0,0,1,29.7,male,C,C118,"Brooklyn, NY"
+1,1,31.0,1,0,113.275,female,C,D36,"Lexington, MA"
+1,1,23.0,1,0,113.275,female,C,D36,"Lexington, MA"
+1,0,58.0,0,2,113.275,male,C,D48,"Lexington, MA"
+1,1,19.0,0,2,26.2833,female,S,D47,"New York, NY"
+1,0,64.0,0,0,26.0,male,S,,"Isle of Wight, England"
+1,1,39.0,0,0,108.9,female,C,C105,
+1,1,,0,0,25.7417,male,C,,"Paris, France"
+1,1,22.0,0,1,61.9792,female,C,B36,"Providence, RI"
+1,0,65.0,0,1,61.9792,male,C,B30,"Providence, RI"
+1,0,28.5,0,0,27.7208,male,C,D43,"?Havana, Cuba"
+1,0,,0,0,0.0,male,S,,Belfast
+1,0,45.5,0,0,28.5,male,S,C124,"Surbiton Hill, Surrey"
+1,0,23.0,0,0,93.5,male,S,B24,"Montreal, PQ"
+1,0,29.0,1,0,66.6,male,S,C2,"Isleworth, England"
+1,1,22.0,1,0,66.6,female,S,C2,"Isleworth, England"
+1,0,18.0,1,0,108.9,male,C,C65,"Madrid, Spain"
+1,1,17.0,1,0,108.9,female,C,C65,"Madrid, Spain"
+1,1,30.0,0,0,93.5,female,S,B73,
+1,1,52.0,0,0,30.5,male,S,C104,"Toronto, ON"
+1,0,47.0,0,0,52.0,male,S,C110,"Worcester, MA"
+1,1,56.0,0,1,83.1583,female,C,C50,"Mt Airy, Philadelphia, PA"
+1,0,38.0,0,0,0.0,male,S,,"Rotterdam, Netherlands"
+1,1,,0,0,39.6,male,S,,"Paris /  New York, NY"
+1,0,22.0,0,0,135.6333,male,C,,
+1,0,,0,0,227.525,male,C,,
+1,1,43.0,0,1,211.3375,female,S,B3,"St Louis, MO"
+1,0,31.0,0,0,50.4958,male,S,A24,"Trenton, NJ"
+1,1,45.0,0,0,26.55,male,S,,"New York, NY"
+1,0,,0,0,50.0,male,S,A32,"Seattle, WA"
+1,1,33.0,0,0,27.7208,female,C,A11,"Paris, France"
+1,0,46.0,0,0,79.2,male,C,,"New York, NY"
+1,0,36.0,0,0,40.125,male,C,A10,"Winnipeg, MB"
+1,1,33.0,0,0,86.5,female,S,B77,"London  Vancouver, BC"
+1,0,55.0,1,0,59.4,male,C,,"New York, NY"
+1,1,54.0,1,0,59.4,female,C,,"New York, NY"
+1,0,33.0,0,0,26.55,male,S,,London
+1,1,13.0,2,2,262.375,male,C,B57 B59 B63 B66,"Haverford, PA / Cooperstown, NY"
+1,1,18.0,2,2,262.375,female,C,B57 B59 B63 B66,"Haverford, PA / Cooperstown, NY"
+1,1,21.0,2,2,262.375,female,C,B57 B59 B63 B66,"Haverford, PA / Cooperstown, NY"
+1,0,61.0,1,3,262.375,male,C,B57 B59 B63 B66,"Haverford, PA / Cooperstown, NY"
+1,1,48.0,1,3,262.375,female,C,B57 B59 B63 B66,"Haverford, PA / Cooperstown, NY"
+1,1,,0,0,30.5,male,S,C106,"Manchester, England"
+1,1,24.0,0,0,69.3,female,C,B35,
+1,1,,0,0,26.0,male,S,,"New York, NY"
+1,1,35.0,1,0,57.75,female,C,C28,"New York, NY"
+1,1,30.0,0,0,31.0,female,C,,
+1,1,34.0,0,0,26.55,male,S,,"New York, NY"
+1,1,40.0,0,0,153.4625,female,S,C125,"New York, NY / Greenwich CT"
+1,1,35.0,0,0,26.2875,male,S,E24,"St Louis, MO"
+1,0,50.0,1,0,55.9,male,S,E44,"Duluth, MN"
+1,1,39.0,1,0,55.9,female,S,E44,"Duluth, MN"
+1,1,56.0,0,0,35.5,male,C,A26,"Basel, Switzerland"
+1,1,28.0,0,0,35.5,male,S,A6,"New Britain, CT"
+1,0,56.0,0,0,26.55,male,S,,"New York, NY"
+1,0,56.0,0,0,30.6958,male,C,A7,"St James, Long Island, NY"
+1,0,24.0,1,0,60.0,male,S,C31,"Huntington, WV"
+1,0,,0,0,26.0,male,S,A19,"Streatham, Surrey"
+1,1,18.0,1,0,60.0,female,S,C31,"Huntington, WV"
+1,1,24.0,1,0,82.2667,male,S,B45,"Minneapolis, MN"
+1,1,23.0,1,0,82.2667,female,S,B45,"Minneapolis, MN"
+1,1,6.0,0,2,134.5,male,C,E34,"Tuxedo Park, NY"
+1,1,45.0,1,1,134.5,male,C,E34,"Tuxedo Park, NY"
+1,1,40.0,1,1,134.5,female,C,E34,"Tuxedo Park, NY"
+1,0,57.0,1,0,146.5208,male,C,B78,"Paris, France"
+1,1,,1,0,146.5208,female,C,B78,"Paris, France"
+1,1,32.0,0,0,30.5,male,C,B50,"Basel, Switzerland"
+1,0,62.0,0,0,26.55,male,S,C87,"Wimbledon Park, London / Hayling Island, Hants"
+1,1,54.0,1,0,55.4417,male,C,C116,"Newark, NJ"
+1,1,43.0,1,0,55.4417,female,C,C116,"Newark, NJ"
+1,1,52.0,1,0,78.2667,female,C,D20,"Haverford, PA"
+1,0,,0,0,27.7208,male,C,,"Gallipolis, Ohio / ? Paris / New York"
+1,1,62.0,0,0,80.0,female,,B28,"Cincinatti, OH"
+1,0,67.0,1,0,221.7792,male,S,C55 C57,"New York, NY"
+1,0,63.0,1,0,221.7792,female,S,C55 C57,"New York, NY"
+1,0,61.0,0,0,32.3208,male,S,D50,"Haddenfield, NJ"
+1,1,48.0,0,0,25.9292,female,S,D17,"Brooklyn, NY"
+1,1,18.0,0,2,79.65,female,S,E68,"New York, NY"
+1,0,52.0,1,1,79.65,male,S,E67,"New York, NY"
+1,1,39.0,1,1,79.65,female,S,E67,"New York, NY"
+1,1,48.0,1,0,52.0,male,S,C126,"London /  East Orange, NJ"
+1,1,,1,0,52.0,female,S,C126,"London /  East Orange, NJ"
+1,0,49.0,1,1,110.8833,male,C,C68,"Haverford, PA"
+1,1,17.0,0,2,110.8833,male,C,C70,"Haverford, PA"
+1,1,39.0,1,1,110.8833,female,C,C68,"Haverford, PA"
+1,1,,0,0,79.2,female,C,,"New York, NY"
+1,1,31.0,0,0,28.5375,male,C,C53,"Albany, NY"
+1,0,40.0,0,0,27.7208,male,C,,"Mexico City, Mexico"
+1,0,61.0,0,0,33.5,male,S,B19,"Brooklyn, NY"
+1,0,47.0,0,0,34.0208,male,S,D46,"East Orange, NJ"
+1,1,35.0,0,0,512.3292,female,C,,
+1,0,64.0,1,0,75.25,male,C,D37,"Portland, OR"
+1,1,60.0,1,0,75.25,female,C,D37,"Portland, OR"
+1,0,60.0,0,0,26.55,male,S,,"England Salt Lake City, Utah"
+1,0,54.0,0,1,77.2875,male,S,D26,"Brunswick, ME"
+1,0,21.0,0,1,77.2875,male,S,D26,"Brunswick, ME"
+1,1,55.0,0,0,135.6333,female,C,C32,"New York, NY / Briarcliff Manor NY"
+1,1,31.0,0,2,164.8667,female,S,C7,"Youngstown, OH"
+1,0,57.0,1,1,164.8667,male,S,,"Youngstown, OH"
+1,1,45.0,1,1,164.8667,female,S,,"Youngstown, OH"
+1,0,50.0,1,1,211.5,male,C,C80,"Elkins Park, PA"
+1,0,27.0,0,2,211.5,male,C,C82,"Elkins Park, PA"
+1,1,50.0,1,1,211.5,female,C,C80,"Elkins Park, PA"
+1,1,21.0,0,0,26.55,female,S,,"Duluth, MN"
+1,0,51.0,0,1,61.3792,male,C,,"Geneva, Switzerland / Radnor, PA"
+1,1,21.0,0,1,61.3792,male,C,,"Geneva, Switzerland / Radnor, PA"
+1,0,,0,0,35.0,male,S,C128,"London, England"
+1,1,31.0,0,0,134.5,female,C,E39 E41,
+1,1,,0,0,35.5,male,S,C52,"London, England"
+1,0,62.0,0,0,26.55,male,S,,"Halifax, NS"
+1,1,36.0,0,0,135.6333,female,C,C32,"New York, NY / Washington, DC"
+2,0,30.0,1,0,24.0,male,C,,"Russia New York, NY"
+2,1,28.0,1,0,24.0,female,C,,"Russia New York, NY"
+2,0,30.0,0,0,13.0,male,S,,"Bryn Mawr, PA, USA"
+2,0,18.0,0,0,11.5,male,S,,"Buenos Aires, Argentina / New Jersey, NJ"
+2,0,25.0,0,0,10.5,male,S,,"Cornwall, England Houghton, MI"
+2,0,34.0,1,0,26.0,male,S,,"Warwick, England"
+2,1,36.0,1,0,26.0,female,S,,"Warwick, England"
+2,0,57.0,0,0,13.0,male,S,,"West Hoboken, NJ"
+2,0,18.0,0,0,11.5,male,S,,"Penzance, Cornwall / Akron, OH"
+2,0,23.0,0,0,10.5,male,S,,Guernsey
+2,1,36.0,0,0,13.0,female,S,D,"Bristol, Avon / Jacksonville, FL"
+2,0,28.0,0,0,10.5,male,S,,"Plymouth, Dorset / Houghton, MI"
+2,0,51.0,0,0,12.525,male,S,,"Jacksonville, FL"
+2,1,32.0,1,0,26.0,male,S,,"Norwich / New York, NY"
+2,1,19.0,1,0,26.0,female,S,,"Norwich / New York, NY"
+2,0,28.0,0,0,26.0,male,S,,England
+2,1,1.0,2,1,39.0,male,S,F4,"Guntur, India / Benton Harbour, MI"
+2,1,4.0,2,1,39.0,female,S,F4,"Guntur, India / Benton Harbour, MI"
+2,1,12.0,2,1,39.0,female,S,F4,"Guntur, India / Benton Harbour, MI"
+2,1,36.0,0,3,39.0,female,S,F4,"Guntur, India / Benton Harbour, MI"
+2,1,34.0,0,0,13.0,male,S,D56,London
+2,1,19.0,0,0,13.0,female,S,,"Rochester, NY"
+2,0,23.0,0,0,13.0,male,S,,"St Ives, Cornwall / Calumet, MI"
+2,0,26.0,0,0,13.0,male,S,,"Elmira, NY / Orange, NJ"
+2,0,42.0,0,0,13.0,male,S,,London
+2,0,27.0,0,0,13.0,male,S,,"Lake Arthur, Chavez County, NM"
+2,1,24.0,0,0,13.0,female,S,F33,"London / Montreal, PQ"
+2,1,15.0,0,2,39.0,female,S,,"Cape Town, South Africa / Seattle, WA"
+2,0,60.0,1,1,39.0,male,S,,"Cape Town, South Africa / Seattle, WA"
+2,1,40.0,1,1,39.0,female,S,,"Cape Town, South Africa / Seattle, WA"
+2,1,20.0,1,0,26.0,female,S,,"Skara, Sweden / Rockford, IL"
+2,0,25.0,1,0,26.0,male,S,,"Skara, Sweden / Rockford, IL"
+2,1,36.0,0,0,13.0,female,S,,"Sittingbourne, England / San Diego, CA"
+2,0,25.0,0,0,13.0,male,S,,"Southsea, Hants"
+2,0,42.0,0,0,13.0,male,S,,London
+2,1,42.0,0,0,13.0,female,S,,"New York, NY"
+2,1,0.8333,0,2,29.0,male,S,,"Bangkok, Thailand / Roseville, IL"
+2,1,26.0,1,1,29.0,male,S,,"Bangkok, Thailand / Roseville, IL"
+2,1,22.0,1,1,29.0,female,S,,"Bangkok, Thailand / Roseville, IL"
+2,1,35.0,0,0,21.0,female,S,,"Mamaroneck, NY"
+2,0,,0,0,0.0,male,S,,Belfast
+2,0,19.0,0,0,13.0,male,S,,"St Ives, Cornwall / Calumet, MI"
+2,0,44.0,1,0,26.0,female,S,,London
+2,0,54.0,1,0,26.0,male,S,,London
+2,0,52.0,0,0,13.5,male,S,,"Bronx, NY"
+2,0,37.0,1,0,26.0,male,S,,"Cornwall / Spokane, WA"
+2,0,29.0,1,0,26.0,female,S,,"Cornwall / Spokane, WA"
+2,1,25.0,1,1,30.0,female,S,,London
+2,1,45.0,0,2,30.0,female,S,,London
+2,0,29.0,1,0,26.0,male,S,,"England / San Francisco, CA"
+2,1,28.0,1,0,26.0,female,S,,"England / San Francisco, CA"
+2,0,29.0,0,0,10.5,male,S,,"Hartford, Huntingdonshire"
+2,0,28.0,0,0,13.0,male,S,,"Helsinki, Finland Ashtabula, Ohio"
+2,1,24.0,0,0,10.5,male,S,,"London / Fort Byron, NY"
+2,1,8.0,0,2,26.25,female,S,,"Bishopstoke, Hants / Fayette Valley, ID"
+2,0,31.0,1,1,26.25,male,S,,"Bishopstoke, Hants / Fayette Valley, ID"
+2,1,31.0,1,1,26.25,female,S,,"Bishopstoke, Hants / Fayette Valley, ID"
+2,1,22.0,0,0,10.5,female,S,F33,Pennsylvania
+2,0,30.0,0,0,13.0,female,S,,"Provo, UT"
+2,0,,0,0,21.0,female,S,,"Upper Burma, India Pittsburgh, PA"
+2,0,21.0,0,0,11.5,male,S,,"Penzance, Cornwall / Akron, OH"
+2,0,,0,0,0.0,male,S,,Belfast
+2,1,8.0,1,1,36.75,male,S,,"St Ives, Cornwall / Hancock, MI"
+2,0,18.0,0,0,73.5,male,S,,"Lyndhurst, England"
+2,1,48.0,0,2,36.75,female,S,,"St Ives, Cornwall / Hancock, MI"
+2,1,28.0,0,0,13.0,female,S,,"London / Staten Island, NY"
+2,0,32.0,0,0,13.0,male,S,,"Portugal / Sau Paulo, Brazil"
+2,0,17.0,0,0,73.5,male,S,,
+2,0,29.0,1,0,27.7208,male,C,,"Lucca, Italy / California"
+2,1,24.0,1,0,27.7208,female,C,,"Lucca, Italy / California"
+2,0,25.0,0,0,31.5,male,S,,"Guernsey / Elizabeth, NJ"
+2,0,18.0,0,0,73.5,male,S,,"New Forest, England"
+2,1,18.0,0,1,23.0,female,S,,Southampton
+2,1,34.0,0,1,23.0,female,S,,Southampton
+2,0,54.0,0,0,26.0,male,S,,"Holley, NY"
+2,1,8.0,0,2,32.5,male,S,,"Greenport, NY"
+2,0,42.0,1,1,32.5,male,S,,"Greenport, NY"
+2,1,34.0,1,1,32.5,female,S,,"Greenport, NY"
+2,1,27.0,1,0,13.8583,female,C,,"Barcelona, Spain / Havana, Cuba"
+2,1,30.0,1,0,13.8583,female,C,,"Barcelona, Spain / Havana, Cuba"
+2,0,23.0,0,0,13.0,male,S,,"England / Detroit, MI"
+2,0,21.0,0,0,13.0,male,S,,"Goteborg, Sweden / Rockford, IL"
+2,0,18.0,0,0,13.0,male,S,,"Oslo, Norway Bayonne, NJ"
+2,0,40.0,1,0,26.0,male,S,,"England / Philadelphia, PA"
+2,1,29.0,1,0,26.0,female,S,,
+2,0,18.0,0,0,10.5,male,S,,"Cornwall / Houghton, MI"
+2,0,36.0,0,0,13.0,male,S,,"Rochester, NY"
+2,0,,0,0,0.0,male,S,,Belfast
+2,0,38.0,0,0,13.0,female,S,,"Janjgir, India / Pennsylvania"
+2,0,35.0,0,0,26.0,male,S,,"Liverpool / Montreal, PQ"
+2,0,38.0,1,0,21.0,male,S,,"Cornwall / Clear Creek, CO"
+2,0,34.0,1,0,21.0,male,S,,"Cornwall / Clear Creek, CO"
+2,1,34.0,0,0,13.0,female,S,,"Brooklyn, NY"
+2,0,16.0,0,0,26.0,male,S,,"Liverpool / Montreal, PQ"
+2,0,26.0,0,0,10.5,male,S,,"Guernsey / Elizabeth, NJ"
+2,0,47.0,0,0,10.5,male,S,,Cornwall
+2,0,21.0,1,0,11.5,male,S,,"Cornwall / Camden, NJ"
+2,0,21.0,1,0,11.5,male,S,,"Cornwall / Camden, NJ"
+2,0,24.0,0,0,13.5,male,S,,"West Kensington, London"
+2,0,24.0,0,0,13.0,male,S,,"Clevedon, England"
+2,0,34.0,0,0,13.0,male,S,,"Vancouver, BC"
+2,0,30.0,0,0,13.0,male,S,,
+2,0,52.0,0,0,13.0,male,S,,"Bronx, NY"
+2,0,30.0,0,0,13.0,male,S,,"Auburn, NY"
+2,1,0.6667,1,1,14.5,male,S,,"Detroit, MI"
+2,1,24.0,0,2,14.5,female,S,,"Detroit, MI"
+2,0,44.0,0,0,13.0,male,S,,"Seattle, WA / Toledo, OH"
+2,1,6.0,0,1,33.0,female,S,,"Denmark Hill, Surrey / Chicago"
+2,0,28.0,0,1,33.0,male,S,,"Denmark Hill, Surrey / Chicago"
+2,1,62.0,0,0,10.5,male,S,,London
+2,0,30.0,0,0,10.5,male,S,,"Walthamstow, England"
+2,1,7.0,0,2,26.25,female,S,,"Ilford, Essex / Winnipeg, MB"
+2,0,43.0,1,1,26.25,male,S,,"Ilford, Essex / Winnipeg, MB"
+2,1,45.0,1,1,26.25,female,S,,"Ilford, Essex / Winnipeg, MB"
+2,1,24.0,1,2,65.0,female,S,,"Somerset / Bernardsville, NJ"
+2,1,24.0,1,2,65.0,female,S,,"Somerset / Bernardsville, NJ"
+2,0,49.0,1,2,65.0,male,S,,"Somerset / Bernardsville, NJ"
+2,1,48.0,1,2,65.0,female,S,,"Somerset / Bernardsville, NJ"
+2,1,55.0,0,0,16.0,female,S,,"India / Rapid City, SD"
+2,0,24.0,2,0,73.5,male,S,,"West Hampstead, London / Neepawa, MB"
+2,0,32.0,2,0,73.5,male,S,,"West Hampstead, London / Neepawa, MB"
+2,0,21.0,2,0,73.5,male,S,,"West Hampstead, London / Neepawa, MB"
+2,0,18.0,1,1,13.0,female,S,,"Kontiolahti, Finland / Detroit, MI"
+2,1,20.0,2,1,23.0,female,S,,"Cornwall / Akron, OH"
+2,0,23.0,2,1,11.5,male,S,,"Cornwall / Akron, OH"
+2,0,36.0,0,0,13.0,male,S,,"Devonport, England"
+2,1,54.0,1,3,23.0,female,S,,"Cornwall / Akron, OH"
+2,0,50.0,0,0,13.0,male,S,,Southampton
+2,0,44.0,1,0,26.0,male,S,,"England / Sacramento, CA"
+2,1,29.0,1,0,26.0,female,S,,"England / Sacramento, CA"
+2,0,21.0,0,0,73.5,male,S,,"New Forest, England"
+2,1,42.0,0,0,13.0,male,S,,"Tokyo, Japan"
+2,0,63.0,1,0,26.0,male,S,,"Swindon, England"
+2,0,60.0,1,0,26.0,female,S,,"Swindon, England"
+2,0,33.0,0,0,12.275,male,S,,"Philadelphia, PA"
+2,1,17.0,0,0,10.5,female,S,,Guernsey
+2,0,42.0,1,0,27.0,male,S,,London
+2,1,24.0,2,1,27.0,female,S,,London
+2,0,47.0,0,0,15.0,male,S,,"North Evington, England"
+2,0,24.0,2,0,31.5,male,S,,"Guernsey / Elizabeth, NJ"
+2,0,22.0,2,0,31.5,male,S,,"Guernsey / Elizabeth, NJ"
+2,0,32.0,0,0,10.5,male,S,,"St Ives, Cornwall / Houghton, MI"
+2,1,23.0,0,0,13.7917,female,C,D,"New York, NY"
+2,0,34.0,1,0,26.0,male,S,,"Moscow / Bronx, NY"
+2,1,24.0,1,0,26.0,female,S,,"Moscow / Bronx, NY"
+2,0,22.0,0,0,21.0,female,S,,"India / Pittsburgh, PA"
+2,1,,0,0,12.35,female,Q,E101,"Harrisburg, PA"
+2,0,35.0,0,0,12.35,male,Q,,
+2,1,45.0,0,0,13.5,female,S,,"London / New York, NY"
+2,0,57.0,0,0,12.35,male,Q,,"Glasgow / Bangor, ME"
+2,0,,0,0,0.0,male,S,,Belfast
+2,0,31.0,0,0,10.5,male,S,,"Sweden / Arlington, NJ"
+2,0,26.0,1,1,26.0,female,S,,"Minneapolis, MN"
+2,0,30.0,1,1,26.0,male,S,,"Minneapolis, MN"
+2,0,,0,0,10.7083,male,Q,,
+2,1,1.0,1,2,41.5792,female,C,,Paris / Haiti
+2,1,3.0,1,2,41.5792,female,C,,Paris / Haiti
+2,0,25.0,1,2,41.5792,male,C,,Paris / Haiti
+2,1,22.0,1,2,41.5792,female,C,,Paris / Haiti
+2,1,17.0,0,0,12.0,female,C,,"Berne, Switzerland / Central City, IA"
+2,1,,0,0,33.0,female,S,,"London / Chicago, IL"
+2,1,34.0,0,0,10.5,female,S,F33,"Chicago, IL"
+2,0,36.0,0,0,12.875,male,C,D,"Montreal, PQ"
+2,0,24.0,0,0,10.5,male,S,,
+2,0,61.0,0,0,12.35,male,Q,,
+2,0,50.0,1,0,26.0,male,S,,"Weston-Super-Mare, Somerset"
+2,1,42.0,1,0,26.0,female,S,,"Weston-Super-Mare, Somerset"
+2,0,57.0,0,0,10.5,female,S,E77,"Southampton / New York, NY"
+2,0,,0,0,15.0458,male,C,D,Paris
+2,1,1.0,0,2,37.0042,male,C,,"Paris / Montreal, PQ"
+2,0,31.0,1,1,37.0042,male,C,,"Paris / Montreal, PQ"
+2,1,24.0,1,1,37.0042,female,C,,"Paris / Montreal, PQ"
+2,0,,0,0,15.5792,male,C,,"New York, NY"
+2,0,30.0,0,0,13.0,male,S,,"St Austall, Cornwall"
+2,0,40.0,0,0,16.0,male,S,,"Weston-Super-Mare / Moose Jaw, SK"
+2,0,32.0,0,0,13.5,male,S,,"Sydney, Australia"
+2,0,30.0,0,0,13.0,male,S,,"Sarnia, ON"
+2,0,46.0,0,0,26.0,male,S,,"Rochester, NY"
+2,1,13.0,0,1,19.5,female,S,,"England / Bennington, VT"
+2,1,41.0,0,1,19.5,female,S,,"England / Bennington, VT"
+2,1,19.0,0,0,10.5,male,S,,"Chelsea, London"
+2,0,39.0,0,0,13.0,male,S,,"Harrow-on-the-Hill, Middlesex"
+2,0,48.0,0,0,13.0,male,S,,"Copenhagen, Denmark"
+2,0,70.0,0,0,10.5,male,S,,"Guernsey / Montclair, NJ and/or Toledo, Ohio"
+2,0,27.0,0,0,13.0,male,S,,"Worcester, MA"
+2,0,54.0,0,0,14.0,male,S,,"Frankfort, KY"
+2,0,39.0,0,0,26.0,male,S,,
+2,0,16.0,0,0,10.5,male,S,,"Halesworth, England"
+2,0,62.0,0,0,9.6875,male,Q,,"Cambridge, MA"
+2,0,32.5,1,0,30.0708,male,C,,"New York, NY"
+2,1,14.0,1,0,30.0708,female,C,,"New York, NY"
+2,1,2.0,1,1,26.0,male,S,F2,"Nice, France"
+2,1,3.0,1,1,26.0,male,S,F2,"Nice, France"
+2,0,36.5,0,2,26.0,male,S,F2,"Nice, France"
+2,0,26.0,0,0,13.0,male,S,F2,"Boston, MA"
+2,0,19.0,1,1,36.75,male,S,,"Cornwall / Hancock, MI"
+2,0,28.0,0,0,13.5,male,S,,Glasgow
+2,1,20.0,0,0,13.8625,male,C,D38,"Cologne, Germany"
+2,1,29.0,0,0,10.5,female,S,F33,"Folkstone, Kent / New York, NY"
+2,0,39.0,0,0,13.0,male,S,,"Middleburg Heights, OH"
+2,1,22.0,0,0,10.5,male,S,,"Pondersend, England / New Durham, NJ"
+2,1,,0,0,13.8625,male,C,,"Spain / Havana, Cuba"
+2,0,23.0,0,0,10.5,male,S,,"Hamilton, ON"
+2,1,29.0,0,0,13.8583,male,C,,"Spain / Havana, Cuba"
+2,0,28.0,0,0,10.5,male,S,,"St Andrews, Guernsey"
+2,0,,0,0,0.0,male,S,,Belfast
+2,1,50.0,0,1,26.0,female,S,,"Woodford County, KY"
+2,0,19.0,0,0,10.5,male,S,,"Gunnislake, England / Butte, MT"
+2,0,,0,0,15.05,male,C,,
+2,0,41.0,0,0,13.0,male,S,,
+2,1,21.0,0,1,21.0,female,S,,"Ilfracombe, Devon"
+2,1,19.0,0,0,26.0,female,S,,"Worcester, England"
+2,0,43.0,0,1,21.0,male,S,,"Ilfracombe, Devon"
+2,1,32.0,0,0,13.0,female,S,,Russia
+2,0,34.0,0,0,13.0,male,S,,"Denmark / New York, NY"
+2,1,30.0,0,0,12.7375,male,C,,"Milford, NH"
+2,0,27.0,0,0,15.0333,male,C,,Paris
+2,1,2.0,1,1,26.0,female,S,,"Plymouth, Devon / Detroit, MI"
+2,1,8.0,1,1,26.0,female,S,,"Plymouth, Devon / Detroit, MI"
+2,1,33.0,0,2,26.0,female,S,,"Plymouth, Devon / Detroit, MI"
+2,0,36.0,0,0,10.5,male,S,,"Brighton, Sussex"
+2,0,34.0,1,0,21.0,male,S,,"Elizabeth, NJ"
+2,1,30.0,3,0,21.0,female,S,,"Elizabeth, NJ"
+2,1,28.0,0,0,13.0,female,S,,Spain
+2,0,23.0,0,0,15.0458,male,C,,"Paris / Montreal, PQ"
+2,1,0.8333,1,1,18.75,male,S,,"Cornwall / Akron, OH"
+2,1,3.0,1,1,18.75,male,S,,"Cornwall / Akron, OH"
+2,1,24.0,2,3,18.75,female,S,,"Cornwall / Akron, OH"
+2,1,50.0,0,0,10.5,female,S,,"London, England / Marietta, Ohio and Milwaukee, WI"
+2,0,19.0,0,0,10.5,male,S,,
+2,1,21.0,0,0,10.5,female,S,,"Guernsey / Wilmington, DE"
+2,0,26.0,0,0,13.0,male,S,,"Newark, NJ"
+2,0,25.0,0,0,13.0,male,S,,Liverpool
+2,0,27.0,0,0,26.0,male,S,,"Hornsey, England"
+2,1,25.0,0,1,26.0,female,S,,"Deer Lodge, MT"
+2,1,18.0,0,2,13.0,female,S,,"Finland / Minneapolis, MN"
+2,1,20.0,0,0,36.75,female,S,,"Cornwall / Hancock, MI"
+2,1,30.0,0,0,13.0,female,S,,"Finland / Washington, DC"
+2,0,59.0,0,0,13.5,male,S,,"Sault St Marie, ON"
+2,1,30.0,0,0,12.35,female,Q,,"Halifax, NS"
+2,0,35.0,0,0,10.5,male,S,,Cornwall
+2,1,40.0,0,0,13.0,female,S,,
+2,0,25.0,0,0,13.0,male,S,,"Cornwall / Houghton, MI"
+2,0,41.0,0,0,15.0458,male,C,,"New York, NY"
+2,0,25.0,0,0,10.5,male,S,,"Catford, Kent / Detroit, MI"
+2,0,18.5,0,0,13.0,male,S,F,
+2,0,14.0,0,0,65.0,male,S,,"Somerset / Bernardsville, NJ"
+2,1,50.0,0,0,10.5,female,S,,"Indianapolis, IN"
+2,0,23.0,0,0,13.0,male,S,,
+2,1,28.0,0,0,12.65,female,S,,"Columbus, OH"
+2,1,27.0,0,0,10.5,female,S,E101,"Bath, England / Massachusetts"
+2,0,29.0,1,0,21.0,male,S,,"Plymouth, England"
+2,0,27.0,1,0,21.0,female,S,,"Plymouth, England"
+2,0,40.0,0,0,13.0,male,S,,"Barre, Co Washington, VT"
+2,1,31.0,0,0,21.0,female,S,,"Mamaroneck, NY"
+2,0,30.0,1,0,21.0,male,S,,"Bristol, England / New Britain, CT"
+2,0,23.0,1,0,10.5,male,S,,
+2,1,31.0,0,0,21.0,female,S,,"Bristol, England / New Britain, CT"
+2,0,,0,0,0.0,male,S,,Belfast
+2,1,12.0,0,0,15.75,female,S,,"Aberdeen / Portland, OR"
+2,1,40.0,0,0,15.75,female,S,,"Aberdeen / Portland, OR"
+2,1,32.5,0,0,13.0,female,S,E101,"England / Hartford, CT"
+2,0,27.0,1,0,26.0,male,S,,"Bromsgrove, England / Montreal, PQ"
+2,1,29.0,1,0,26.0,female,S,,"Bromsgrove, England / Montreal, PQ"
+2,1,2.0,1,1,23.0,male,S,,"Cornwall / Akron, OH"
+2,1,4.0,1,1,23.0,female,S,,"Cornwall / Akron, OH"
+2,1,29.0,0,2,23.0,female,S,,"Cornwall / Akron, OH"
+2,1,0.9167,1,2,27.75,female,S,,"Bournmouth, England"
+2,1,5.0,1,2,27.75,female,S,,"Bournmouth, England"
+2,0,36.0,1,2,27.75,male,S,,"Bournmouth, England"
+2,1,33.0,1,2,27.75,female,S,,"Bournmouth, England"
+2,0,66.0,0,0,10.5,male,S,,"Guernsey, England / Edgewood, RI"
+2,0,,0,0,12.875,male,S,,
+2,1,31.0,0,0,13.0,male,S,,"London, England"
+2,1,,0,0,13.0,male,S,,"Harrow, England"
+2,1,26.0,0,0,13.5,female,S,,"Yoevil, England / Cottage Grove, OR"
+2,0,24.0,0,0,13.0,female,S,,Paris
+3,0,42.0,0,0,7.55,male,S,,
+3,0,13.0,0,2,20.25,male,S,,"East Providence, RI"
+3,0,16.0,1,1,20.25,male,S,,"East Providence, RI"
+3,1,35.0,1,1,20.25,female,S,,"East Providence, RI"
+3,1,16.0,0,0,7.65,female,S,,"Norway Los Angeles, CA"
+3,1,25.0,0,0,7.65,male,S,F G63,"Perkins County, SD"
+3,1,20.0,0,0,7.925,male,S,,"Taalintehdas, Finland Hoboken, NJ"
+3,1,18.0,0,0,7.2292,female,C,,"Greensburg, PA"
+3,0,30.0,0,0,7.25,male,S,,"Asarum, Sweden Brooklyn, NY"
+3,0,26.0,0,0,8.05,male,S,,"Bournemouth, England"
+3,0,40.0,1,0,9.475,female,S,,"Sweden Akeley, MN"
+3,1,0.8333,0,1,9.35,male,S,,"London, England Norfolk, VA"
+3,1,18.0,0,1,9.35,female,S,,"London, England Norfolk, VA"
+3,1,26.0,0,0,18.7875,male,C,,"Syria Fredericksburg, VA"
+3,0,26.0,0,0,7.8875,male,S,,"England Albion, NY"
+3,0,20.0,0,0,7.925,male,S,,"Salo, Finland Astoria, OR"
+3,0,24.0,0,0,7.05,male,S,,
+3,0,25.0,0,0,7.05,male,S,,Argentina
+3,0,35.0,0,0,8.05,male,S,,"Lower Clapton, Middlesex or Erdington, Birmingham"
+3,0,18.0,0,0,8.3,male,S,,"Windsor, England New York, NY"
+3,0,32.0,0,0,22.525,male,S,,"Bergen, Norway"
+3,1,19.0,1,0,7.8542,female,S,,
+3,0,4.0,4,2,31.275,male,S,,"Sweden Winnipeg, MN"
+3,0,6.0,4,2,31.275,female,S,,"Sweden Winnipeg, MN"
+3,0,2.0,4,2,31.275,female,S,,"Sweden Winnipeg, MN"
+3,1,17.0,4,2,7.925,female,S,,"Ruotsinphyhtaa, Finland New York, NY"
+3,0,38.0,4,2,7.775,female,S,,"Vadsbro, Sweden Ministee, MI"
+3,0,9.0,4,2,31.275,female,S,,"Sweden Winnipeg, MN"
+3,0,11.0,4,2,31.275,female,S,,"Sweden Winnipeg, MN"
+3,0,39.0,1,5,31.275,male,S,,"Sweden Winnipeg, MN"
+3,1,27.0,0,0,7.7958,male,S,,
+3,0,26.0,0,0,7.775,male,S,,"Hartford, CT"
+3,0,39.0,1,5,31.275,female,S,,"Sweden Winnipeg, MN"
+3,0,20.0,0,0,7.8542,male,S,,"Sweden Chicago, IL"
+3,0,26.0,0,0,7.8958,male,S,,"Bulgaria Chicago, IL"
+3,0,25.0,1,0,17.8,male,S,,"Altdorf, Switzerland"
+3,0,18.0,1,0,17.8,female,S,,"Altdorf, Switzerland"
+3,0,24.0,0,0,7.775,male,S,,"Sweden Joliet, IL"
+3,0,35.0,0,0,7.05,male,S,,
+3,0,5.0,4,2,31.3875,male,S,,"Sweden  Worcester, MA"
+3,0,9.0,4,2,31.3875,male,S,,"Sweden Worcester, MA"
+3,1,3.0,4,2,31.3875,male,S,,"Sweden Worcester, MA"
+3,0,13.0,4,2,31.3875,male,S,,"Sweden Worcester, MA"
+3,1,5.0,4,2,31.3875,female,S,,"Sweden Worcester, MA"
+3,0,40.0,1,5,31.3875,male,S,,"Sweden  Worcester, MA"
+3,1,23.0,0,0,7.7958,male,S,,"Oskarshamn, Sweden Minneapolis, MN"
+3,1,38.0,1,5,31.3875,female,S,,"Sweden  Worcester, MA"
+3,1,45.0,0,0,7.225,female,C,,"Ottawa, ON"
+3,0,21.0,0,0,7.225,male,C,,"Ottawa, ON"
+3,0,23.0,0,0,7.05,male,S,,
+3,0,17.0,0,0,14.4583,female,C,,
+3,0,30.0,0,0,7.225,male,C,,"Ottawa, ON"
+3,0,23.0,0,0,7.8542,male,S,,"Krakoryd, Sweden Bloomington, IL"
+3,1,13.0,0,0,7.2292,female,C,,"Syria Youngstown, OH"
+3,0,20.0,0,0,7.225,male,C,,
+3,0,32.0,1,0,15.85,male,S,,"Ruotsinphytaa, Finland New York, NY"
+3,1,33.0,3,0,15.85,female,S,,"Ruotsinphytaa, Finland New York, NY"
+3,1,0.75,2,1,19.2583,female,C,,"Syria New York, NY"
+3,1,0.75,2,1,19.2583,female,C,,"Syria New York, NY"
+3,1,5.0,2,1,19.2583,female,C,,"Syria New York, NY"
+3,1,24.0,0,3,19.2583,female,C,,"Syria New York, NY"
+3,1,18.0,0,0,8.05,female,S,,"London Skanteales, NY"
+3,0,40.0,0,0,7.225,male,C,,
+3,0,26.0,0,0,7.8958,male,S,,
+3,1,20.0,0,0,7.2292,male,C,,
+3,0,18.0,0,1,14.4542,female,C,,"Syria Ottawa, ON"
+3,0,45.0,0,1,14.4542,female,C,,"Syria Ottawa, ON"
+3,0,27.0,0,0,7.8792,female,Q,,"New York, NY"
+3,0,22.0,0,0,8.05,male,S,,"England New York, NY"
+3,0,19.0,0,0,8.05,male,S,,England
+3,0,26.0,0,0,7.775,male,S,,"Krakudden, Sweden Moune, IL"
+3,0,22.0,0,0,9.35,male,S,,"Tranvik, Finland New York"
+3,0,,0,0,7.2292,male,C,,
+3,0,20.0,0,0,4.0125,male,C,,Syria
+3,1,32.0,0,0,56.4958,male,S,,"Hong Kong New York, NY"
+3,0,21.0,0,0,7.775,male,S,,"Brennes, Norway New York"
+3,0,18.0,0,0,7.75,male,S,,"Stockholm, Sweden New York"
+3,0,26.0,0,0,7.8958,male,S,,"Bulgaria Chicago, IL"
+3,0,6.0,1,1,15.2458,male,C,,"Syria Kent, ON"
+3,0,9.0,1,1,15.2458,female,C,,"Syria Kent, ON"
+3,0,,0,0,7.225,male,C,,Syria
+3,0,,0,2,15.2458,female,C,,"Syria Kent, ON"
+3,0,,0,2,7.75,female,Q,,"Ireland Chicago, IL"
+3,0,40.0,1,1,15.5,male,Q,,"Ireland Chicago, IL"
+3,0,32.0,1,1,15.5,female,Q,,"Ireland Chicago, IL"
+3,0,21.0,0,0,16.1,male,S,,"Treherbert, Cardiff, Wales"
+3,1,22.0,0,0,7.725,female,Q,,"Kingwilliamstown, Co Cork, Ireland Glens Falls, NY"
+3,0,20.0,0,0,7.8542,female,S,,"Medeltorp, Sweden Chicago, IL"
+3,0,29.0,1,0,7.0458,male,S,,"Bridgerule, Devon"
+3,0,22.0,1,0,7.25,male,S,,"Bridgerule, Devon"
+3,0,22.0,0,0,7.7958,male,S,,"Sweden Worcester, MA"
+3,0,35.0,0,0,8.05,male,S,,"Broomfield, Chelmsford, England"
+3,0,18.5,0,0,7.2833,female,Q,,"Co Cork, Ireland Roxbury, MA"
+3,1,21.0,0,0,7.8208,male,Q,,"Kingwilliamstown, Co Cork, Ireland New York, NY"
+3,0,19.0,0,0,6.75,male,Q,,"Co Cork, Ireland Charlestown, MA"
+3,0,18.0,0,0,7.8792,female,Q,,"Co Sligo, Ireland New York, NY"
+3,0,21.0,0,0,8.6625,female,S,,
+3,0,30.0,0,0,8.6625,female,S,,
+3,0,18.0,0,0,8.6625,male,S,,
+3,0,38.0,0,0,8.6625,male,S,,Croatia
+3,0,17.0,0,0,8.6625,male,S,,
+3,0,17.0,0,0,8.6625,male,S,,
+3,0,21.0,0,0,7.75,female,Q,,
+3,0,21.0,0,0,7.75,male,Q,,"Ireland Philadelphia, PA"
+3,0,21.0,0,0,8.05,male,S,,
+3,0,,1,0,14.4583,male,C,,"Ottawa, ON"
+3,0,,1,0,14.4583,female,C,,"Ottawa, ON"
+3,0,28.0,0,0,7.7958,male,S,,"Dagsas, Sweden Fower, MN"
+3,0,24.0,0,0,7.8542,male,S,,"Goteborg, Sweden Huntley, IL"
+3,1,16.0,0,0,7.75,female,Q,,"Co Longford, Ireland New York, NY"
+3,0,37.0,0,0,7.75,female,Q,,"Co Sligo, Ireland Hartford, CT"
+3,0,28.0,0,0,7.25,male,S,,"St Denys, Southampton, Hants"
+3,0,24.0,0,0,8.05,male,S,,London
+3,0,21.0,0,0,7.7333,male,Q,,"Ireland New York, NY"
+3,1,32.0,0,0,56.4958,male,S,,"Hong Kong New York, NY"
+3,0,29.0,0,0,8.05,male,S,,
+3,0,26.0,1,0,14.4542,male,C,,Greece
+3,0,18.0,1,0,14.4542,male,C,,Greece
+3,0,20.0,0,0,7.05,male,S,,Portugal
+3,1,18.0,0,0,8.05,male,S,,"London Brooklyn, NY"
+3,0,24.0,0,0,7.25,male,Q,,"Co Limerick, Ireland Sherbrooke, PQ"
+3,0,36.0,0,0,7.4958,male,S,,"Bulgaria Chicago, IL"
+3,0,24.0,0,0,7.4958,male,S,,
+3,0,31.0,0,0,7.7333,male,Q,,"Philadelphia, PA"
+3,0,31.0,0,0,7.75,male,Q,,"Ireland Brooklyn, NY"
+3,1,22.0,0,0,7.75,female,Q,,Ireland
+3,0,30.0,0,0,7.6292,female,Q,,Ireland
+3,0,70.5,0,0,7.75,male,Q,,
+3,0,43.0,0,0,8.05,male,S,,
+3,0,35.0,0,0,7.8958,male,S,,Austria
+3,0,27.0,0,0,7.8958,male,S,,Austria
+3,0,19.0,0,0,7.8958,male,S,,Austria
+3,0,30.0,0,0,8.05,male,S,,London
+3,1,9.0,1,1,15.9,male,S,,"England Brooklyn, NY"
+3,1,3.0,1,1,15.9,male,S,,"England Brooklyn, NY"
+3,1,36.0,0,2,15.9,female,S,,"England Brooklyn, NY"
+3,0,59.0,0,0,7.25,male,S,,"Merrill, WI"
+3,0,19.0,0,0,8.1583,male,S,,"Bristol, England Cleveland, OH"
+3,1,17.0,0,1,16.1,female,S,,"Bournemouth, England Newark, NJ"
+3,0,44.0,0,1,16.1,male,S,,"Bournemouth, England Newark, NJ"
+3,0,17.0,0,0,8.6625,male,S,,Austria-Hungary
+3,0,22.5,0,0,7.225,male,C,,
+3,1,45.0,0,0,8.05,male,S,,"Australia Fingal, ND"
+3,0,22.0,0,0,10.5167,female,S,,"Norrlot, Sweden Chicago, IL"
+3,0,19.0,0,0,10.1708,male,S,,Austria
+3,1,30.0,0,0,6.95,female,Q,,"Co Athlone, Ireland New York, NY"
+3,1,29.0,0,0,7.75,male,Q,,"Co Athlone, Ireland New York, NY"
+3,0,0.3333,0,2,14.4,male,S,,"Stanton, IA"
+3,0,34.0,1,1,14.4,male,S,,"Stanton, IA"
+3,0,28.0,1,1,14.4,female,S,,"Stanton, IA"
+3,0,27.0,0,0,7.8958,male,S,,"Bulgaria Chicago, IL"
+3,0,25.0,0,0,7.8958,male,S,,"Bulgaria Chicago, IL"
+3,0,24.0,2,0,24.15,male,S,,"West Bromwich, England Pontiac, MI"
+3,0,22.0,0,0,8.05,male,S,,
+3,0,21.0,2,0,24.15,male,S,,"West Bromwich, England Pontiac, MI"
+3,0,17.0,2,0,8.05,male,S,,"West Bromwich, England Pontiac, MI"
+3,0,,1,0,16.1,male,S,,"Liverpool, England Bedford, OH"
+3,1,,1,0,16.1,female,S,,"Liverpool, England Bedford, OH"
+3,1,36.5,1,0,17.4,male,S,,"Tampico, MT"
+3,1,36.0,1,0,17.4,female,S,,"Tampico, MT"
+3,1,30.0,0,0,9.5,male,S,,"Belgium Detroit, MI"
+3,0,16.0,0,0,9.5,male,S,,
+3,1,1.0,1,2,20.575,male,S,,"Devon, England Wichita, KS"
+3,1,0.1667,1,2,20.575,female,S,,"Devon, England Wichita, KS"
+3,0,26.0,1,2,20.575,male,S,,"Devon, England Wichita, KS"
+3,1,33.0,1,2,20.575,female,S,,"Devon, England Wichita, KS"
+3,0,25.0,0,0,7.8958,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,7.8958,male,S,,"Bulgaria Coon Rapids, IA"
+3,0,22.0,0,0,7.25,male,S,,
+3,0,36.0,0,0,7.25,male,S,,
+3,1,19.0,0,0,7.8792,female,Q,,"Kilmacowen, Co Sligo, Ireland New York, NY"
+3,0,17.0,0,0,7.8958,male,S,,
+3,0,42.0,0,0,8.6625,male,S,,
+3,0,43.0,0,0,7.8958,male,S,,
+3,0,,0,0,7.2292,male,C,,
+3,0,32.0,0,0,7.75,male,Q,,"Ireland New York, NY"
+3,1,19.0,0,0,8.05,male,S,,"England Oglesby, IL"
+3,1,30.0,0,0,12.475,female,S,,"Union Hill, NJ"
+3,0,24.0,0,0,7.75,female,Q,,"Ireland New York, NY"
+3,1,23.0,0,0,8.05,female,S,,"London New York, NY"
+3,0,33.0,0,0,7.8958,male,C,,"Austria Niagara Falls, NY"
+3,0,65.0,0,0,7.75,male,Q,,
+3,1,24.0,0,0,7.55,male,S,,"England Albion, NY"
+3,0,23.0,1,0,13.9,male,S,,"West Haven, CT"
+3,1,22.0,1,0,13.9,female,S,,"West Haven, CT"
+3,0,18.0,0,0,7.775,male,S,,"Tofta, Sweden Joliet, IL"
+3,0,16.0,0,0,7.775,male,S,,"Karberg, Sweden Jerome Junction, AZ"
+3,0,45.0,0,0,6.975,male,S,,"Effington Rut, SD"
+3,0,,0,0,7.225,male,C,,
+3,0,39.0,0,2,7.2292,male,C,,"Syria Ottawa, ON"
+3,0,17.0,1,1,7.2292,male,C,,
+3,0,15.0,1,1,7.2292,male,C,,Syria
+3,0,47.0,0,0,7.25,male,S,,"Illinois, USA"
+3,1,5.0,0,0,12.475,female,S,,"New York, NY"
+3,0,,0,0,7.225,male,C,,
+3,0,40.5,0,0,15.1,male,S,,
+3,0,40.5,0,0,7.75,male,Q,,"Aughnacliff, Co Longford, Ireland New York, NY"
+3,1,,0,0,7.05,male,S,,"Italy Philadelphia, PA"
+3,0,18.0,0,0,7.7958,male,S,,
+3,0,,0,0,7.75,female,Q,,
+3,0,,0,0,7.75,male,Q,,
+3,0,,0,0,6.95,male,Q,,
+3,0,26.0,0,0,7.8792,male,Q,,"Ireland Chicago, IL"
+3,0,,0,0,7.75,male,Q,,Ireland
+3,1,,0,0,56.4958,male,S,,"Hong Kong New York, NY"
+3,0,21.0,2,2,34.375,female,S,,"Rotherfield, Sussex, England Essex Co, MA"
+3,0,9.0,2,2,34.375,female,S,,"Rotherfield, Sussex, England Essex Co, MA"
+3,0,,0,0,8.05,male,S,,"Bridgwater, Somerset, England"
+3,0,18.0,2,2,34.375,male,S,,"Rotherfield, Sussex, England Essex Co, MA"
+3,0,16.0,1,3,34.375,male,S,,"Rotherfield, Sussex, England Essex Co, MA"
+3,0,48.0,1,3,34.375,female,S,,"Rotherfield, Sussex, England Essex Co, MA"
+3,0,,0,0,7.75,male,Q,,"Ireland New York, NY"
+3,0,,0,0,7.25,male,S,,
+3,0,25.0,0,0,7.7417,male,Q,,"New York, NY"
+3,0,,0,0,14.5,male,S,,
+3,0,,0,0,7.8958,male,C,,
+3,0,22.0,0,0,8.05,male,S,,
+3,1,16.0,0,0,7.7333,female,Q,,"Co Longford, Ireland New York, NY"
+3,1,,0,0,7.75,female,Q,,"Co Clare, Ireland Washington, DC"
+3,1,9.0,0,2,20.525,male,S,,"Strood, Kent, England Detroit, MI"
+3,0,33.0,1,1,20.525,male,S,,"Strood, Kent, England Detroit, MI"
+3,0,41.0,0,0,7.85,male,S,,"Philadelphia, PA"
+3,1,31.0,1,1,20.525,female,S,,"Strood, Kent, England Detroit, MI"
+3,0,38.0,0,0,7.05,male,S,,Portugal
+3,0,9.0,5,2,46.9,male,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,1.0,5,2,46.9,male,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,11.0,5,2,46.9,male,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,10.0,5,2,46.9,female,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,16.0,5,2,46.9,female,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,14.0,5,2,46.9,male,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,40.0,1,6,46.9,male,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,43.0,1,6,46.9,female,S,,"Wiltshire, England Niagara Falls, NY"
+3,0,51.0,0,0,8.05,male,S,,"Dorking, Surrey, England"
+3,0,32.0,0,0,8.3625,male,S,,"Foresvik, Norway Portland, ND"
+3,0,,0,0,8.05,male,S,,
+3,0,20.0,0,0,9.8458,male,S,,"Waukegan, Chicago, IL"
+3,0,37.0,2,0,7.925,male,S,,"Ruotsinphytaa, Finland New York, NY"
+3,0,28.0,2,0,7.925,male,S,,"Ruotsinphytaa, Finland New York, NY"
+3,0,19.0,0,0,7.775,male,S,,"Myren, Sweden New York, NY"
+3,0,24.0,0,0,8.85,female,S,,
+3,0,17.0,0,0,7.7333,female,Q,,
+3,0,,1,0,19.9667,male,S,,
+3,0,,1,0,19.9667,male,S,,
+3,0,28.0,1,0,15.85,male,S,,
+3,1,24.0,1,0,15.85,female,S,,
+3,0,20.0,0,0,9.5,male,S,,
+3,0,23.5,0,0,7.2292,male,C,,
+3,0,41.0,2,0,14.1083,male,S,,
+3,0,26.0,1,0,7.8542,male,S,,
+3,0,21.0,0,0,7.8542,male,S,,
+3,1,45.0,1,0,14.1083,female,S,,
+3,0,,0,0,7.55,female,S,,
+3,0,25.0,0,0,7.25,male,S,,
+3,0,,0,0,6.8583,male,Q,,
+3,0,11.0,0,0,18.7875,male,C,,
+3,1,,0,0,7.75,female,Q,,
+3,1,27.0,0,0,6.975,male,S,,
+3,1,,0,0,56.4958,male,S,,
+3,0,18.0,0,0,6.75,female,Q,,
+3,1,26.0,0,0,7.925,female,S,,
+3,0,23.0,0,0,7.925,female,S,,
+3,1,22.0,0,0,8.9625,female,S,,
+3,0,28.0,0,0,7.8958,male,S,,
+3,0,28.0,0,0,7.775,female,S,,
+3,0,,0,0,7.75,female,Q,,
+3,1,2.0,0,1,12.2875,female,S,,
+3,1,22.0,1,1,12.2875,female,S,,
+3,0,43.0,0,0,6.45,male,S,,
+3,0,28.0,0,0,22.525,male,S,,
+3,1,27.0,0,0,7.925,female,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,,0,0,8.05,female,S,,
+3,0,42.0,0,0,7.65,male,S,F G63,
+3,1,,0,0,7.8875,male,S,,
+3,0,30.0,0,0,7.2292,male,C,,
+3,0,,0,0,7.8958,male,S,,
+3,0,27.0,1,0,7.925,female,S,,
+3,0,25.0,1,0,7.925,female,S,,
+3,0,,0,0,7.8958,male,S,,
+3,1,29.0,0,0,7.8958,male,C,,
+3,1,21.0,0,0,7.7958,male,S,,
+3,0,,0,0,7.05,male,S,,
+3,0,20.0,0,0,7.8542,male,S,,
+3,0,48.0,0,0,7.8542,male,S,,
+3,0,17.0,1,0,7.0542,male,S,,
+3,1,,0,0,7.75,female,Q,,
+3,1,,0,0,8.1125,male,S,,
+3,0,34.0,0,0,6.4958,male,S,,
+3,1,26.0,0,0,7.775,male,S,,
+3,0,22.0,0,0,7.7958,male,S,,
+3,0,33.0,0,0,8.6542,male,S,,
+3,0,31.0,0,0,7.775,male,S,,
+3,0,29.0,0,0,7.8542,male,S,,
+3,1,4.0,1,1,11.1333,male,S,,
+3,1,1.0,1,1,11.1333,female,S,,
+3,0,49.0,0,0,0.0,male,S,,
+3,0,33.0,0,0,7.775,male,S,,
+3,0,19.0,0,0,0.0,male,S,,
+3,1,27.0,0,2,11.1333,female,S,,
+3,0,,1,2,23.45,male,S,,
+3,0,,1,2,23.45,female,S,,
+3,0,,1,2,23.45,male,S,,
+3,0,,1,2,23.45,female,S,,
+3,0,23.0,0,0,7.8958,male,S,,
+3,1,32.0,0,0,7.8542,male,S,,
+3,0,27.0,0,0,7.8542,male,S,,
+3,0,20.0,1,0,9.825,female,S,,
+3,0,21.0,1,0,9.825,female,S,,
+3,1,32.0,0,0,7.925,male,S,,
+3,0,17.0,0,0,7.125,male,S,,
+3,0,21.0,0,0,8.4333,male,S,,
+3,0,30.0,0,0,7.8958,male,S,,
+3,1,21.0,0,0,7.7958,male,S,,
+3,0,33.0,0,0,7.8542,male,S,,
+3,0,22.0,0,0,7.5208,male,S,,
+3,1,4.0,0,1,13.4167,female,C,,
+3,1,39.0,0,1,13.4167,male,C,,
+3,0,,0,0,7.2292,male,C,,
+3,0,18.5,0,0,7.2292,male,C,,
+3,0,,0,0,7.75,male,Q,,
+3,0,,0,0,7.25,male,S,,
+3,1,,0,0,7.75,female,Q,,
+3,1,,0,0,7.75,female,Q,,
+3,0,34.5,0,0,7.8292,male,Q,,
+3,0,44.0,0,0,8.05,male,S,,
+3,1,,0,0,7.75,male,Q,,
+3,0,,1,0,14.4542,male,C,,
+3,0,,1,0,14.4542,female,C,,
+3,0,,1,0,7.75,male,Q,,
+3,0,,1,0,7.75,male,Q,,
+3,0,,0,0,7.7375,male,Q,,
+3,0,22.0,2,0,8.6625,female,S,,
+3,0,26.0,2,0,8.6625,male,S,,
+3,1,4.0,0,2,22.025,female,S,,
+3,1,29.0,3,1,22.025,male,S,,
+3,1,26.0,1,1,22.025,female,S,,
+3,0,1.0,1,1,12.1833,female,S,,
+3,0,18.0,1,1,7.8542,male,S,,
+3,0,36.0,0,2,12.1833,female,S,,
+3,0,,0,0,7.8958,male,C,,
+3,1,25.0,0,0,7.2292,male,C,F E57,
+3,0,,0,0,7.225,male,C,,
+3,0,37.0,0,0,9.5875,female,S,,
+3,0,,0,0,7.8958,male,S,,
+3,1,,0,0,56.4958,male,S,,
+3,0,,0,0,56.4958,male,S,,
+3,1,22.0,0,0,7.25,female,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,26.0,0,0,56.4958,male,S,,
+3,0,29.0,0,0,9.4833,male,S,,
+3,0,29.0,0,0,7.775,male,S,,
+3,0,22.0,0,0,7.775,male,S,,
+3,1,22.0,0,0,7.225,male,C,,
+3,0,,3,1,25.4667,male,S,,
+3,0,,3,1,25.4667,female,S,,
+3,0,,3,1,25.4667,female,S,,
+3,0,,3,1,25.4667,female,S,,
+3,0,,0,4,25.4667,female,S,,
+3,0,32.0,0,0,7.925,male,S,,
+3,0,34.5,0,0,6.4375,male,C,,
+3,0,,1,0,15.5,female,Q,,
+3,0,,1,0,15.5,male,Q,,
+3,0,36.0,0,0,0.0,male,S,,
+3,0,39.0,0,0,24.15,male,S,,
+3,0,24.0,0,0,9.5,male,S,,
+3,0,25.0,0,0,7.775,female,S,,
+3,0,45.0,0,0,7.75,female,S,,
+3,0,36.0,1,0,15.55,male,S,,
+3,0,30.0,1,0,15.55,female,S,,
+3,1,20.0,1,0,7.925,male,S,,
+3,0,,0,0,7.8792,male,Q,,
+3,0,28.0,0,0,56.4958,male,S,,
+3,0,,0,0,7.55,male,S,,
+3,0,30.0,1,0,16.1,male,S,,
+3,0,26.0,1,0,16.1,female,S,,
+3,0,,0,0,7.8792,male,S,,
+3,0,20.5,0,0,7.25,male,S,,
+3,1,27.0,0,0,8.6625,male,S,,
+3,0,51.0,0,0,7.0542,male,S,,
+3,1,23.0,0,0,7.8542,female,S,,
+3,1,32.0,0,0,7.5792,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,7.55,male,S,,
+3,1,,0,0,7.75,female,Q,,
+3,1,24.0,0,0,7.1417,male,S,,
+3,0,22.0,0,0,7.125,male,S,,
+3,0,,0,0,7.8792,female,Q,,
+3,0,,0,0,7.75,male,Q,,
+3,0,,0,0,8.05,male,S,,
+3,0,29.0,0,0,7.925,male,S,,
+3,1,,0,0,7.2292,male,C,,
+3,0,30.5,0,0,7.75,female,Q,,
+3,1,,0,0,7.7375,female,Q,,
+3,0,,0,0,7.2292,male,C,F E46,
+3,0,35.0,0,0,7.8958,male,C,,
+3,0,33.0,0,0,7.8958,male,S,,
+3,1,,0,0,7.225,female,C,,
+3,0,,0,0,7.8958,male,C,,
+3,1,,0,0,7.75,female,Q,,
+3,1,,0,0,7.75,male,Q,,
+3,1,,2,0,23.25,female,Q,,
+3,1,,2,0,23.25,female,Q,,
+3,1,,2,0,23.25,male,Q,,
+3,1,,0,0,7.7875,female,Q,,
+3,0,,0,0,15.5,male,Q,,
+3,1,,0,0,7.8792,female,Q,,
+3,1,15.0,0,0,8.0292,female,Q,,
+3,0,35.0,0,0,7.75,female,Q,,
+3,0,,0,0,7.75,male,Q,,
+3,0,24.0,1,0,16.1,male,S,,
+3,0,19.0,1,0,16.1,female,S,,
+3,0,,0,0,7.75,female,Q,,
+3,0,,0,0,8.05,female,S,,
+3,0,,0,0,8.05,female,S,,
+3,0,55.5,0,0,8.05,male,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,21.0,0,0,7.775,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,24.0,0,0,7.8958,male,S,,
+3,0,21.0,0,0,7.8958,male,S,,
+3,0,28.0,0,0,7.8958,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,1,,0,0,7.8792,female,Q,,
+3,0,25.0,0,0,7.65,male,S,F G73,
+3,1,6.0,0,1,12.475,male,S,E121,
+3,1,27.0,0,1,12.475,female,S,E121,
+3,0,,0,0,8.05,male,S,,
+3,1,,1,0,24.15,female,Q,,
+3,0,,1,0,24.15,male,Q,,
+3,0,,0,0,8.4583,male,Q,,
+3,0,34.0,0,0,8.05,male,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,,0,0,7.775,male,S,,
+3,1,,1,1,15.2458,male,C,,
+3,1,,1,1,15.2458,male,C,,
+3,1,,0,2,15.2458,female,C,,
+3,1,,0,0,7.2292,female,C,,
+3,0,,0,0,8.05,male,S,,
+3,1,,0,0,7.7333,female,Q,,
+3,1,24.0,0,0,7.75,female,Q,,
+3,0,,0,0,8.05,male,S,,
+3,1,,1,0,15.5,female,Q,,
+3,1,,1,0,15.5,female,Q,,
+3,1,,0,0,15.5,female,Q,,
+3,0,18.0,0,0,7.75,male,S,,
+3,0,22.0,0,0,7.8958,male,S,,
+3,1,15.0,0,0,7.225,female,C,,
+3,1,1.0,0,2,15.7417,female,C,,
+3,1,20.0,1,1,15.7417,male,C,,
+3,1,19.0,1,1,15.7417,female,C,,
+3,0,33.0,0,0,8.05,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,7.2292,male,C,,
+3,0,,0,0,7.75,female,Q,,
+3,0,,0,0,7.8958,male,S,,
+3,1,12.0,1,0,11.2417,male,C,,
+3,1,14.0,1,0,11.2417,female,C,,
+3,0,29.0,0,0,7.925,female,S,,
+3,0,28.0,0,0,8.05,male,S,,
+3,1,18.0,0,0,7.775,female,S,,
+3,1,26.0,0,0,7.8542,female,S,,
+3,0,21.0,0,0,7.8542,male,S,,
+3,0,41.0,0,0,7.125,male,S,,"Finland Sudbury, ON"
+3,1,39.0,0,0,7.925,male,S,,
+3,0,21.0,0,0,7.8,male,S,,
+3,0,28.5,0,0,7.2292,male,C,,
+3,1,22.0,0,0,7.75,female,S,,
+3,0,61.0,0,0,6.2375,male,S,,
+3,0,,1,0,15.5,male,Q,,
+3,0,,0,0,7.8292,male,Q,,
+3,1,,1,0,15.5,female,Q,,
+3,0,,0,0,7.7333,male,Q,,
+3,0,,0,0,7.75,male,Q,,
+3,0,,0,0,7.75,male,Q,,
+3,0,23.0,0,0,9.225,male,S,,
+3,0,,0,0,7.75,female,Q,,
+3,1,,0,0,7.75,female,Q,,
+3,1,,0,0,7.8792,female,Q,,
+3,1,22.0,0,0,7.775,female,S,,
+3,1,,0,0,7.75,male,Q,,
+3,1,,0,0,7.8292,female,Q,,
+3,1,9.0,0,1,3.1708,male,S,,
+3,0,28.0,0,0,22.525,male,S,,
+3,0,42.0,0,1,8.4042,male,S,,
+3,0,,0,0,7.3125,male,S,,
+3,0,31.0,0,0,7.8542,female,S,,
+3,0,28.0,0,0,7.8542,male,S,,
+3,1,32.0,0,0,7.775,male,S,,
+3,0,20.0,0,0,9.225,male,S,,"Oslo, Norway Cameron, WI"
+3,0,23.0,0,0,8.6625,female,S,,
+3,0,20.0,0,0,8.6625,female,S,,
+3,0,20.0,0,0,8.6625,male,S,,
+3,0,16.0,0,0,9.2167,male,S,,
+3,1,31.0,0,0,8.6833,female,S,,
+3,0,,0,0,7.6292,female,Q,,
+3,0,2.0,3,1,21.075,male,S,,
+3,0,6.0,3,1,21.075,male,S,,
+3,0,3.0,3,1,21.075,female,S,,
+3,0,8.0,3,1,21.075,female,S,,
+3,0,29.0,0,4,21.075,female,S,,
+3,0,1.0,4,1,39.6875,male,S,,
+3,0,7.0,4,1,39.6875,male,S,,
+3,0,2.0,4,1,39.6875,male,S,,
+3,0,16.0,4,1,39.6875,male,S,,
+3,0,14.0,4,1,39.6875,male,S,,
+3,0,41.0,0,5,39.6875,female,S,,
+3,0,21.0,0,0,8.6625,male,S,,
+3,0,19.0,0,0,14.5,male,S,,
+3,0,,0,0,8.7125,male,C,,
+3,0,32.0,0,0,7.8958,male,S,,
+3,0,0.75,1,1,13.775,male,S,,
+3,0,3.0,1,1,13.775,female,S,,
+3,0,26.0,0,2,13.775,female,S,,
+3,0,,0,0,7.0,male,S,,
+3,0,,0,0,7.775,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,21.0,0,0,7.925,male,S,,
+3,0,25.0,0,0,7.925,male,S,,
+3,0,22.0,0,0,7.25,male,S,,
+3,1,25.0,1,0,7.775,male,S,,
+3,1,,1,1,22.3583,male,C,,
+3,1,,1,1,22.3583,female,C,F E69,
+3,1,,0,2,22.3583,female,C,,
+3,0,,0,0,8.1375,female,Q,,
+3,0,24.0,0,0,8.05,male,S,,
+3,0,28.0,0,0,7.8958,female,S,,
+3,0,19.0,0,0,7.8958,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,25.0,1,0,7.775,male,S,,
+3,0,18.0,0,0,7.775,female,S,,
+3,1,32.0,0,0,8.05,male,S,E10,
+3,0,,0,0,7.8958,male,S,,
+3,0,17.0,0,0,8.6625,male,S,,
+3,0,24.0,0,0,8.6625,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,8.1125,female,S,,
+3,0,,0,0,7.2292,male,C,,
+3,0,,0,0,7.25,male,S,,
+3,0,38.0,0,0,7.8958,male,S,,
+3,0,21.0,0,0,8.05,male,S,,
+3,0,10.0,4,1,29.125,male,Q,,
+3,0,4.0,4,1,29.125,male,Q,,
+3,0,7.0,4,1,29.125,male,Q,,
+3,0,2.0,4,1,29.125,male,Q,,
+3,0,8.0,4,1,29.125,male,Q,,
+3,0,39.0,0,5,29.125,female,Q,,
+3,0,22.0,0,0,39.6875,female,S,,
+3,0,35.0,0,0,7.125,male,S,,
+3,1,,0,0,7.7208,female,Q,,
+3,0,,0,0,14.5,male,S,,
+3,0,,0,0,14.5,female,S,,
+3,0,50.0,1,0,14.5,male,S,,
+3,0,47.0,1,0,14.5,female,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,,0,0,7.775,male,S,,
+3,0,2.0,1,1,20.2125,female,S,,
+3,0,18.0,1,1,20.2125,male,S,,
+3,0,41.0,0,2,20.2125,female,S,,
+3,1,,0,0,8.05,female,S,,
+3,0,50.0,0,0,8.05,male,S,,
+3,0,16.0,0,0,8.05,male,S,,
+3,1,,0,0,7.75,male,Q,,
+3,0,,0,0,24.15,male,Q,,
+3,0,,0,0,7.2292,male,C,,
+3,0,25.0,0,0,7.225,male,C,,
+3,0,,0,0,7.225,male,C,,
+3,0,,0,0,7.7292,male,Q,,
+3,0,,0,0,7.575,male,S,,
+3,0,38.5,0,0,7.25,male,S,,
+3,0,,8,2,69.55,male,S,,
+3,0,14.5,8,2,69.55,male,S,,
+3,0,,8,2,69.55,female,S,,
+3,0,,8,2,69.55,female,S,,
+3,0,,8,2,69.55,female,S,,
+3,0,,8,2,69.55,female,S,,
+3,0,,8,2,69.55,male,S,,
+3,0,,8,2,69.55,male,S,,
+3,0,,8,2,69.55,male,S,,
+3,0,,1,9,69.55,male,S,,
+3,0,,1,9,69.55,female,S,,
+3,0,24.0,0,0,9.325,male,S,,
+3,1,21.0,0,0,7.65,female,S,,
+3,0,39.0,0,0,7.925,male,S,,
+3,0,,2,0,21.6792,male,C,,
+3,0,,2,0,21.6792,male,C,,
+3,0,,2,0,21.6792,male,C,,
+3,1,1.0,1,1,16.7,female,S,G6,
+3,1,24.0,0,2,16.7,female,S,G6,
+3,1,4.0,1,1,16.7,female,S,G6,
+3,1,25.0,0,0,9.5,male,S,,
+3,0,20.0,0,0,8.05,male,S,,
+3,0,24.5,0,0,8.05,male,S,,
+3,0,,0,0,7.725,male,Q,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,29.0,0,0,9.5,male,S,,
+3,0,,0,0,15.1,male,S,,
+3,1,,0,0,7.7792,female,Q,,
+3,0,,0,0,8.05,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,22.0,0,0,7.2292,male,C,,
+3,0,,0,0,8.05,male,S,,
+3,0,40.0,0,0,7.8958,male,S,,
+3,0,21.0,0,0,7.925,male,S,,
+3,1,18.0,0,0,7.4958,female,S,,
+3,0,4.0,3,2,27.9,male,S,,
+3,0,10.0,3,2,27.9,male,S,,
+3,0,9.0,3,2,27.9,female,S,,
+3,0,2.0,3,2,27.9,female,S,,
+3,0,40.0,1,4,27.9,male,S,,
+3,0,45.0,1,4,27.9,female,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,,0,0,8.6625,male,S,,
+3,0,,0,0,7.75,male,Q,,
+3,1,,0,0,7.7333,female,Q,,
+3,0,19.0,0,0,7.65,male,S,F G73,
+3,0,30.0,0,0,8.05,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,32.0,0,0,8.05,male,S,,
+3,0,,0,0,7.8958,male,S,,
+3,0,33.0,0,0,8.6625,male,C,,
+3,1,23.0,0,0,7.55,female,S,,
+3,0,21.0,0,0,8.05,male,S,,
+3,0,60.5,0,0,,male,S,,
+3,0,19.0,0,0,7.8958,male,S,,
+3,0,22.0,0,0,9.8375,female,S,,
+3,1,31.0,0,0,7.925,male,S,,
+3,0,27.0,0,0,8.6625,male,S,,
+3,0,2.0,0,1,10.4625,female,S,G6,
+3,0,29.0,1,1,10.4625,female,S,G6,
+3,1,16.0,0,0,8.05,male,S,,
+3,1,44.0,0,0,7.925,male,S,,
+3,0,25.0,0,0,7.05,male,S,,
+3,0,74.0,0,0,7.775,male,S,,
+3,1,14.0,0,0,9.225,male,S,,
+3,0,24.0,0,0,7.7958,male,S,,
+3,1,25.0,0,0,7.7958,male,S,,
+3,0,34.0,0,0,8.05,male,S,,
+3,1,0.4167,0,1,8.5167,male,C,,
+3,0,,1,0,6.4375,male,C,,
+3,0,,0,0,6.4375,male,C,,
+3,0,,0,0,7.225,male,C,,
+3,1,16.0,1,1,8.5167,female,C,,
+3,0,,0,0,8.05,male,S,,
+3,0,,1,0,16.1,male,S,,
+3,1,,1,0,16.1,female,S,,
+3,0,32.0,0,0,7.925,male,S,,
+3,0,,0,0,7.75,male,Q,F38,
+3,0,,0,0,7.8958,male,S,,
+3,0,30.5,0,0,8.05,male,S,,
+3,0,44.0,0,0,8.05,male,S,,
+3,0,,0,0,7.2292,male,C,,
+3,1,25.0,0,0,0.0,male,S,,
+3,0,,0,0,7.2292,male,C,,
+3,1,7.0,1,1,15.2458,male,C,,
+3,1,9.0,1,1,15.2458,female,C,,
+3,1,29.0,0,2,15.2458,female,C,,
+3,0,36.0,0,0,7.8958,male,S,,
+3,1,18.0,0,0,9.8417,female,S,,
+3,1,63.0,0,0,9.5875,female,S,,
+3,0,,1,1,14.5,male,S,,
+3,0,11.5,1,1,14.5,male,S,,
+3,0,40.5,0,2,14.5,male,S,,
+3,0,10.0,0,2,24.15,female,S,,
+3,0,36.0,1,1,24.15,male,S,,
+3,0,30.0,1,1,24.15,female,S,,
+3,0,,0,0,9.5,male,S,,
+3,0,33.0,0,0,9.5,male,S,,
+3,0,28.0,0,0,9.5,male,S,,
+3,0,28.0,0,0,9.5,male,S,,
+3,0,47.0,0,0,9.0,male,S,,
+3,0,18.0,2,0,18.0,female,S,,
+3,0,31.0,3,0,18.0,male,S,,
+3,0,16.0,2,0,18.0,male,S,,
+3,0,31.0,1,0,18.0,female,S,,
+3,1,22.0,0,0,7.225,male,C,,
+3,0,20.0,0,0,7.8542,male,S,,
+3,0,14.0,0,0,7.8542,female,S,,
+3,0,22.0,0,0,7.8958,male,S,,
+3,0,22.0,0,0,9.0,male,S,,"Antwerp, Belgium / Stanton, OH"
+3,0,,0,0,8.05,male,S,,
+3,0,,0,0,7.55,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,32.5,0,0,9.5,male,S,,
+3,1,38.0,0,0,7.2292,female,C,,
+3,0,51.0,0,0,7.75,male,S,,
+3,0,18.0,1,0,6.4958,male,S,,
+3,0,21.0,1,0,6.4958,male,S,,
+3,1,47.0,1,0,7.0,female,S,,
+3,0,,0,0,8.7125,male,S,,
+3,0,,0,0,7.55,male,S,,
+3,0,,0,0,8.05,male,S,,
+3,0,28.5,0,0,16.1,male,S,,
+3,0,21.0,0,0,7.25,male,S,,
+3,0,27.0,0,0,8.6625,male,S,,
+3,0,,0,0,7.25,male,S,,
+3,0,36.0,0,0,9.5,male,S,,
+3,0,27.0,1,0,14.4542,male,C,,
+3,1,15.0,1,0,14.4542,female,C,,
+3,0,45.5,0,0,7.225,male,C,,
+3,0,,0,0,7.225,male,C,,
+3,0,,0,0,14.4583,male,C,,
+3,0,14.5,1,0,14.4542,female,C,,
+3,0,,1,0,14.4542,female,C,,
+3,0,26.5,0,0,7.225,male,C,,
+3,0,27.0,0,0,7.225,male,C,,
+3,0,29.0,0,0,7.875,male,S,,
