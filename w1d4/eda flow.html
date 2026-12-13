@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic EDA workflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f7fb;
+      --ink: #1a2744;
+      --muted: #3d4f72;
+      --sans: 'Geist', system-ui, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 2.5rem 1.25rem; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    main { max-width: 960px; min-width: 0; margin: 0 auto; }
+    header { padding: 0 0 1.25rem; border-bottom: 1px solid #b7c3d4; }
+    .context { margin: 0 0 .5rem; color: var(--muted); font: 500 .75rem var(--mono); }
+    h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.12; font-weight: 600; letter-spacing: -.04em; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">Week 1 · Day 4</p>
+      <h1>Titanic EDA workflow</h1>
+    </header>
+    <div class="diagram-container">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="eda-flow-title eda-flow-desc">
+        <title id="eda-flow-title">Titanic EDA workflow</title>
+        <desc id="eda-flow-desc">The analysis loads the Titanic CSV, checks its summaries and missing values, and then generates three charts recorded in an executed notebook.</desc>
+        <rect width="100%" height="100%" fill="#f4f7fb"/>
+
+        <g aria-hidden="true">
+          <rect x="144" y="192" width="224" height="48" fill="rgba(26,39,68,0.05)" data-role="rail" data-step="load" data-index="1"/>
+          <rect x="368" y="192" width="224" height="48" fill="rgba(27,79,156,0.08)" data-role="rail" data-step="inspect" data-index="2" data-focal="true"/>
+          <rect x="592" y="192" width="224" height="48" fill="rgba(26,39,68,0.09)" data-role="rail" data-step="plot" data-index="3"/>
+          <path d="M368 192h224M368 240h224" fill="none" stroke="#1b4f9c"/>
+          <path d="M256 144v28M704 144v28" fill="none" stroke="#b7c3d4"/>
+          <path d="M480 144v28" fill="none" stroke="#1b4f9c"/>
+        </g>
+
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing=".14em" text-anchor="middle">
+          <text x="256" y="128" fill="#3d4f72" data-role="number" data-step="load">01</text>
+          <text x="480" y="128" fill="#1b4f9c" data-role="number" data-step="inspect">02</text>
+          <text x="704" y="128" fill="#3d4f72" data-role="number" data-step="plot">03</text>
+        </g>
+
+        <g aria-hidden="true" fill="#f4f7fb" stroke-width="1">
+          <circle cx="256" cy="216" r="36" stroke="#1a2744" data-role="medallion" data-step="load"/>
+          <circle cx="480" cy="216" r="36" stroke="none"/>
+          <circle cx="480" cy="216" r="36" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" data-role="medallion" data-step="inspect" data-focal="true"/>
+          <circle cx="704" cy="216" r="36" stroke="#1a2744" data-role="medallion" data-step="plot"/>
+        </g>
+
+        <!-- Tabler Icons: file-type-csv, search, chart-line (MIT) -->
+        <g transform="translate(244 204)" aria-hidden="true" fill="none" stroke="#1a2744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3v4a1 1 0 0 0 1 1h4 M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4 M7 16.5a1.5 1.5 0 0 0 -3 0v3a1.5 1.5 0 0 0 3 0 M10 20.25c0 .414 .336 .75 .75 .75h1.25a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-1a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1h1.25a.75 .75 0 0 1 .75 .75 M16 15l2 6l2 -6"/>
+        </g>
+        <g transform="translate(468 204)" aria-hidden="true" fill="none" stroke="#1b4f9c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6"/>
+        </g>
+        <g transform="translate(692 204)" aria-hidden="true" fill="none" stroke="#1a2744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19l16 0 M4 15l4 -6l4 2l4 -5l4 4"/>
+        </g>
+
+        <g font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+          <text x="256" y="312" fill="#1a2744">Load the data</text>
+          <text x="480" y="312" fill="#1b4f9c">Inspect the records</text>
+          <text x="704" y="312" fill="#1a2744">Plot the patterns</text>
+        </g>
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="9" text-anchor="middle" fill="#3d4f72">
+          <text x="256" y="340">Titanic CSV</text>
+          <text x="256" y="360">1,309 passenger records</text>
+          <text x="480" y="340">Types, summary stats</text>
+          <text x="480" y="360">and missing values</text>
+          <text x="704" y="340">Distributions, correlations</text>
+          <text x="704" y="360">and the top ten places</text>
+        </g>
+
+        <line x1="144" y1="440" x2="816" y2="440" stroke="#b7c3d4"/>
+        <text x="144" y="472" fill="#1a2744" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Output evidence</text>
+        <text x="144" y="496" fill="#3d4f72" font-family="'Geist', system-ui, sans-serif" font-size="12">The executed notebook contains the printed checks and all three charts.</text>
+        <text x="816" y="472" fill="#3d4f72" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace" font-size="11">day 4.ipynb</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
