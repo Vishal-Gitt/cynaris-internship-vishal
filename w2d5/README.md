@@ -69,8 +69,8 @@ From the repository root (note: run `test pipeline.py` directly, since `unittest
 - [x] Verified end-to-end leakage check: mutating holdout features on disk before calling `run()` leaves CV selection, selected features, and predictions unchanged.
 - [x] Verified missing values (including `pclass=NaN`) and unseen categories (`pclass=9`, `embarked="Z"`, `sex="other"`) transform and predict cleanly with finite outputs.
 - [x] Verified `joblib` round-trip reload matches original holdout probabilities.
-- [x] Verified 7/7 tests pass, `day 5.ipynb` is executed, and `pipeline flow.html` passes `diagram-design` geometry and self-checks.
-- [x] Reviewed with ECC `code-reviewer` (0 CRITICAL, 0 HIGH; MEDIUM fixes applied/documented).
+- [x] Verified 7/7 tests pass, `day 5.ipynb` is executed, and `pipeline flow.html` passes layout and geometry checks.
+- [x] Completed final code review and applied missing-value, leakage-test, and documentation fixes.
 - [ ] Complete two logged CIA code reviews in Cynaris before committing/pushing.
 
 ## Data source
