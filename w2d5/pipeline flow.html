@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 Day 5 — End-to-End Preprocessing Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: #f4f7fb;
+    color: #1a2744;
+    font-family: 'Geist', system-ui, sans-serif;
+  }
+  main { max-width: 960px; min-width: 0; margin: 0 auto; }
+  header { border-bottom: 1px solid #b7c3d4; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .context { color: #3d4f72; font: 500 0.75rem 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.4rem; }
+  h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em; margin: 0; color: #1a2744; }
+  .diagram-container { width: 100%; overflow-x: auto; border: 1px solid #b7c3d4; background: #f4f7fb; }
+  svg { display: block; width: 100%; min-width: 960px; }
+  .node-name { fill: #1a2744; font: 600 12px 'Geist', system-ui, sans-serif; text-anchor: middle; }
+  .node-name-accent { fill: #1b4f9c; font: 600 12px 'Geist', system-ui, sans-serif; text-anchor: middle; }
+  .sublabel { fill: #4a6285; font: 400 9px 'Geist Mono', ui-monospace, monospace; text-anchor: middle; }
+  .eyebrow { fill: #4a6285; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+  .eyebrow-accent { fill: #1b4f9c; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+  .arrow-label { fill: #3d4f72; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-anchor: middle; text-transform: uppercase; }
+  .legend-text { fill: #3d4f72; font: 400 11px 'Geist', system-ui, sans-serif; }
+  @media print {
+    .diagram-container { overflow-x: visible; border: none; }
+    svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="context">Week 2 · Day 5 · Blueprint</p>
+    <h1>End-to-End Preprocessing Pipeline</h1>
+  </header>
+  <div class="diagram-container">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="pipeline-title pipeline-desc">
+      <title id="pipeline-title">End-to-End Preprocessing Pipeline</title>
+      <desc id="pipeline-desc">LangGraph flow from raw Titanic CSV through validation and stratified 75/25 split, isolating imputation, encoding, scaling, SelectKBest, SMOTE, and LogisticRegression inside training folds before holdout scoring and artifact export.</desc>
+      <defs>
+        <pattern id="bp-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="0.8" fill="rgba(26,39,68,0.12)"/>
+        </pattern>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+        </marker>
+      </defs>
+
+      <!-- 1. Background -->
+      <rect x="0" y="0" width="960" height="600" fill="#f4f7fb"/>
+      <rect x="0" y="0" width="960" height="480" fill="url(#bp-dots)"/>
+
+      <!-- 2. Training-only boundary zone (painted before connectors and nodes) -->
+      <g id="zones">
+        <rect x="608" y="48" width="312" height="244" rx="8" fill="rgba(27,79,156,0.04)" stroke="#1b4f9c" stroke-width="1.2" stroke-dasharray="6,4"/>
+        <rect x="624" y="42" width="168" height="12" fill="#f4f7fb"/>
+        <text x="630" y="51" class="eyebrow-accent">FIT ON TRAIN FOLDS ONLY</text>
+      </g>
+
+      <!-- 3. Connectors (orthogonal, rounded elbows r=8) -->
+      <g id="connectors" fill="none" stroke-width="1.5">
+        <line x1="184" y1="164" x2="232" y2="164" stroke="#3d4f72" marker-end="url(#arrow)"/>
+        <line x1="376" y1="164" x2="424" y2="164" stroke="#3d4f72" marker-end="url(#arrow)"/>
+        <path d="M568 148 H588 Q596 148 596 140 V128 Q596 120 604 120 H632" stroke="#1b4f9c" marker-end="url(#arrow-accent)"/>
+        <line x1="764" y1="156" x2="764" y2="204" stroke="#1b4f9c" marker-end="url(#arrow-accent)"/>
+        <line x1="484" y1="204" x2="484" y2="352" stroke="#3d4f72" marker-end="url(#arrow)"/>
+        <path d="M632 240 H568 Q560 240 560 248 V352" stroke="#3d4f72" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="624" y1="392" x2="688" y2="392" stroke="#1b4f9c" marker-end="url(#arrow-accent)"/>
+      </g>
+
+      <!-- 4. Arrow label masks and text (clear of nodes and strokes) -->
+      <g id="labels">
+        <rect x="492" y="272" width="60" height="12" fill="#f4f7fb"/>
+        <text x="522" y="281" class="arrow-label">TEST 25%</text>
+        <rect x="572" y="296" width="76" height="12" fill="#f4f7fb"/>
+        <text x="610" y="305" class="arrow-label">TRANSFORM</text>
+        <rect x="632" y="372" width="48" height="12" fill="#f4f7fb"/>
+        <text x="656" y="381" class="arrow-label">SCORE</text>
+        <rect x="528" y="88" width="72" height="12" fill="#f4f7fb"/>
+        <text x="564" y="97" class="arrow-label">TRAIN 75%</text>
+      </g>
+
+      <!-- 5. Nodes (opaque background mask before stroked rect) -->
+      <g id="nodes">
+        <!-- Node 1: Raw CSV -->
+        <rect x="40" y="124" width="144" height="80" rx="6" fill="#f4f7fb"/>
+        <rect x="40" y="124" width="144" height="80" rx="6" fill="#e8eef5" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="112" y="144" class="eyebrow" text-anchor="middle">INPUT</text>
+        <text x="112" y="166" class="node-name">Raw CSV</text>
+        <text x="112" y="186" class="sublabel">1,309 rows · 8 cols</text>
+
+        <!-- Node 2: Load & Validate -->
+        <rect x="232" y="124" width="144" height="80" rx="6" fill="#f4f7fb"/>
+        <rect x="232" y="124" width="144" height="80" rx="6" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="304" y="144" class="eyebrow" text-anchor="middle">LOAD</text>
+        <text x="304" y="166" class="node-name">Validate Schema</text>
+        <text x="304" y="186" class="sublabel">binary target check</text>
+
+        <!-- Node 3: Stratified Split -->
+        <rect x="424" y="124" width="144" height="80" rx="6" fill="#f4f7fb"/>
+        <rect x="424" y="124" width="144" height="80" rx="6" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="496" y="144" class="eyebrow" text-anchor="middle">SPLIT</text>
+        <text x="496" y="166" class="node-name">Stratified Split</text>
+        <text x="496" y="186" class="sublabel">981 train / 328 test</text>
+
+        <!-- Node 4: ColumnTransformer -->
+        <rect x="632" y="84" width="264" height="72" rx="6" fill="#f4f7fb"/>
+        <rect x="632" y="84" width="264" height="72" rx="6" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="764" y="102" class="eyebrow" text-anchor="middle">PREPROCESS</text>
+        <text x="764" y="122" class="node-name">ColumnTransformer</text>
+        <text x="764" y="140" class="sublabel">impute · encode · 3 scalers</text>
+
+        <!-- Node 5: Focal — Select, SMOTE, LogReg -->
+        <rect x="632" y="204" width="264" height="72" rx="6" fill="#f4f7fb"/>
+        <rect x="632" y="204" width="264" height="72" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1.8"/>
+        <text x="764" y="222" class="eyebrow-accent" text-anchor="middle">FOCAL · 5-FOLD CV</text>
+        <text x="764" y="242" class="node-name-accent">SelectKBest + SMOTE + LogReg</text>
+        <text x="764" y="260" class="sublabel">k=6 real features · tune AUC</text>
+
+        <!-- Node 6: Held-out Evaluation -->
+        <rect x="424" y="352" width="200" height="80" rx="6" fill="#f4f7fb"/>
+        <rect x="424" y="352" width="200" height="80" rx="6" fill="#f4f7fb" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="524" y="372" class="eyebrow" text-anchor="middle">EVALUATE</text>
+        <text x="524" y="394" class="node-name">Holdout &amp; Baseline</text>
+        <text x="524" y="414" class="sublabel">ROC AUC · F1 · Dummy check</text>
+
+        <!-- Node 7: Report & Export -->
+        <rect x="688" y="352" width="216" height="80" rx="6" fill="#f4f7fb"/>
+        <rect x="688" y="352" width="216" height="80" rx="6" fill="#e8eef5" stroke="#1a2744" stroke-width="1.2"/>
+        <text x="796" y="372" class="eyebrow" text-anchor="middle">REPORT</text>
+        <text x="796" y="394" class="node-name">Save &amp; Visualise</text>
+        <text x="796" y="414" class="sublabel">model.joblib · results.png</text>
+      </g>
+
+      <!-- 6. Legend strip -->
+      <g id="legend">
+        <line x1="40" y1="496" x2="920" y2="496" stroke="#b7c3d4" stroke-width="1"/>
+        <rect x="40" y="520" width="24" height="12" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1.5"/>
+        <text x="76" y="530" class="legend-text">Focal training &amp; CV stage</text>
+        <line x1="264" y1="526" x2="296" y2="526" stroke="#1b4f9c" stroke-width="1.5"/>
+        <text x="308" y="530" class="legend-text">Training / winning path</text>
+        <line x1="484" y1="526" x2="516" y2="526" stroke="#3d4f72" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="528" y="530" class="legend-text">Transform-only (no refit)</text>
+        <rect x="708" y="520" width="24" height="12" rx="2" fill="rgba(27,79,156,0.04)" stroke="#1b4f9c" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="744" y="530" class="legend-text">Leakage boundary</text>
+        <text x="40" y="568" class="sublabel" style="text-anchor: start;">Data: OpenML Titanic extract (w2d1/passengers.csv) · LangGraph StateGraph · Zero holdout leakage</text>
+      </g>
+    </svg>
+  </div>
+</main>
+</body>
+</html>
