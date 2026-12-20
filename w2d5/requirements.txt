@@ -1,0 +1,7 @@
+imbalanced-learn>=0.14,<1
+joblib>=1.4,<2
+langgraph>=1.3,<2
+matplotlib>=3.10,<4
+numpy>=1.26,<3
+pandas>=2.2,<4
+scikit-learn>=1.8,<2
