@@ -1,9 +1,16 @@
 """Evaluate scaled SVM and KNN on the same digits holdout."""
+import sys
+from pathlib import Path
+
 from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
+
+# Make the shared Week 3 helpers available when running this file directly.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from models import compare, plt, save_chart
 
@@ -24,7 +31,7 @@ def main():
             ax=ax, cmap="Blues", colorbar=False, im_kw={"vmin": 0, "vmax": 50},
         )
         ax.set_title(name)
-    save_chart(fig, "w3d4.png")
+    save_chart(fig, __file__)
     return result
 
 

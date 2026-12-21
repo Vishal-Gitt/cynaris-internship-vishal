@@ -1,4 +1,7 @@
 """Fit and compare three linear regressors on the real diabetes dataset."""
+import sys
+from pathlib import Path
+
 import pandas as pd
 from sklearn.datasets import load_diabetes
 from sklearn.linear_model import Lasso, LinearRegression, Ridge
@@ -6,6 +9,10 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold, cross_val_score, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Make the shared Week 3 helpers available when running this file directly.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from models import SEED, plt, save_chart
 
@@ -47,7 +54,7 @@ def main():
     print(table.round(3).to_string())
     print("Five-fold CV RMSE on training rows")
     print(pd.DataFrame.from_dict(cv_scores, orient="index", columns=["Mean", "Std"]).round(3))
-    save_chart(fig, "w3d1.png")
+    save_chart(fig, __file__)
     return table
 
 

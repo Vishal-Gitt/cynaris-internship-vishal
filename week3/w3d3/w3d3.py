@@ -1,7 +1,14 @@
 """Compare a decision tree and a random forest on handwritten digits."""
+import sys
+from pathlib import Path
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.tree import DecisionTreeClassifier
+
+# Make the shared Week 3 helpers available when running this file directly.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from models import SEED, compare, plt, save_chart
 
@@ -36,7 +43,7 @@ def main():
     weights = result["models"]["Random forest"].feature_importances_.reshape(8, 8)
     fig.colorbar(axes[2].imshow(weights, cmap="Blues"), ax=axes[2], label="Importance")
     axes[2].set(title="Forest pixel importance", xlabel="Pixel column", ylabel="Pixel row")
-    save_chart(fig, "w3d3.png")
+    save_chart(fig, __file__)
     return result
 
 

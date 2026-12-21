@@ -1,4 +1,7 @@
 """Evaluate binary logistic regression and compare two multiclass strategies."""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.datasets import load_breast_cancer, load_iris
@@ -11,6 +14,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Make the shared Week 3 helpers available when running this file directly.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from models import SEED, plt, save_chart
 
@@ -67,7 +74,7 @@ def main():
                         s=13, alpha=.75, label=name)
     axes[2].legend(frameon=False)
     axes[2].set(title="Decision boundary at 0.5", xlabel="Mean radius", ylabel="Mean texture")
-    save_chart(fig, "w3d2.png")
+    save_chart(fig, __file__)
 
     iris_x, iris_y = load_iris(return_X_y=True, as_frame=True)
     a, b, train_label, test_label = split(iris_x, iris_y)

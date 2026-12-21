@@ -1,9 +1,16 @@
 """Compare equal-budget grid and randomized tuning for the scaled RBF SVM."""
+import sys
+from pathlib import Path
+
 from scipy.stats import loguniform
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold
 
+# Make the shared Week 3 helpers available when running this file directly.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from models import SEED, compare, plt, save_chart
-from w3d4 import svm_pipeline
+from w3d4.w3d4 import svm_pipeline
 
 
 def main():
@@ -32,7 +39,7 @@ def main():
     )
     summary.plot.bar(ax=ax, rot=0, color=["#176b78", "#a34e24"], ylim=(0, 1.07))
     ax.set(title="Twelve candidates per search", ylabel="Macro F1")
-    save_chart(fig, "w3d5.png")
+    save_chart(fig, __file__)
     return result
 
 

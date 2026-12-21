@@ -14,11 +14,11 @@ class WeekTests(unittest.TestCase):
         self.assertEqual(len(x_train) + len(x_test), 1797)
 
     def test_model_outputs(self):
-        from w3d1 import main as regression
-        from w3d2 import main as logistic
-        from w3d3 import main as trees
-        from w3d4 import main as distances
-        from w3d5 import main as searches
+        from w3d1.w3d1 import main as regression
+        from w3d2.w3d2 import main as logistic
+        from w3d3.w3d3 import main as trees
+        from w3d4.w3d4 import main as distances
+        from w3d5.w3d5 import main as searches
 
         table = regression()
         self.assertEqual(table.shape, (3, 4))

@@ -13,7 +13,6 @@ from sklearn.datasets import load_digits
 from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
-HERE = Path(__file__).resolve().parent
 SEED = 42
 
 
@@ -70,8 +69,8 @@ def compare(models):
     return graph.compile().invoke({"models": models})
 
 
-def save_chart(fig, name):
+def save_chart(fig, script_path):
     try:
-        fig.savefig(HERE / name, dpi=135)
+        fig.savefig(Path(script_path).with_suffix(".png"), dpi=135)
     finally:
         plt.close(fig)
