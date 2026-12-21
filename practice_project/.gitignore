@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Local data, generated artifacts and machine-specific notes
+/data/
+/cleaned_df.csv
+/titanic_model.pkl
+/HANDOFF.md
