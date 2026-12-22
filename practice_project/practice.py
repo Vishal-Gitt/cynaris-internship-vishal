@@ -1,5 +1,6 @@
 """Shared Titanic data, transformations, training and inference for Weeks 1–3."""
 from pathlib import Path
+import warnings
 
 import joblib
 import pandas as pd
@@ -64,11 +65,42 @@ def engineer(X):
     return X.assign(family_size=1 + X.sibsp + X.parch)
 
 
+class CategoryEncoder(TransformerMixin, BaseEstimator):
+    """Keep reference coding for known values, using training proportions for novel ones."""
+
+    def fit(self, X, y=None):
+        self.onehot_ = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+        full = self.onehot_.fit_transform(X)
+        self.rates_ = full.mean(axis=0)
+        self.blocks_ = {}
+        start = 0
+        for column, values in zip(X.columns, self.onehot_.categories_):
+            self.blocks_[column] = slice(start, start + len(values))
+            start += len(values)
+        # Remove reference columns only after detecting unknowns in the full blocks.
+        self.keep_ = [i for block in self.blocks_.values()
+                      for i in range(block.start + 1, block.stop)]
+        return self
+
+    def get_feature_names_out(self, input_features=None):
+        return self.onehot_.get_feature_names_out(input_features)[self.keep_]
+
+    def transform(self, X):
+        full = self.onehot_.transform(X)
+        for column, block in self.blocks_.items():
+            unknown = full[:, block].sum(axis=1) == 0
+            if unknown.any():
+                warnings.warn(f"Unseen {column} in {unknown.sum()} row(s). "
+                              "Using training proportions. Interpret predictions cautiously.",
+                              UserWarning, stacklevel=2)
+                full[unknown, block] = self.rates_[block]
+        return full[:, self.keep_]
+
+
 def encoder():
     return ColumnTransformer([
         ("numeric", StandardScaler(), NUMERIC),
-        ("category", OneHotEncoder(drop="first", handle_unknown="error",
-                                   sparse_output=False), ["sex", "embarked"]),
+        ("category", CategoryEncoder(), ["sex", "embarked"]),
     ], verbose_feature_names_out=False).set_output(transform="pandas")
 
 

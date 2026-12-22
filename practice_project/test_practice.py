@@ -1,8 +1,12 @@
 """Run from the practice folder with python -B -m unittest -v."""
 import json
 import unittest
+import warnings
+from collections import Counter
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import joblib
 import numpy as np
@@ -26,12 +30,16 @@ class PracticeTests(unittest.TestCase):
         self.assertEqual(len(self.data), 1309)
         self.assertEqual(groups.nunique(), 1080)
         self.assertEqual((len(self.X), len(self.holdout)), (1047, 262))
+        self.assertTrue(self.X.index.intersection(self.holdout.index).empty)
+        self.assertEqual(set(self.X.index) | set(self.holdout.index), set(self.data.index))
         self.assertTrue(set(groups[self.X.index]).isdisjoint(groups[self.holdout.index]))
         self.assertLess(abs(self.y.mean() - self.truth.mean()), .01)
         splits = p.folds(self.X, self.y)
         self.assertEqual(len(splits), 5)
         seen = []
         for a, b in splits:
+            self.assertTrue(set(a).isdisjoint(b))
+            self.assertEqual(sorted([*a, *b]), list(range(len(self.X))))
             self.assertTrue(set(groups[self.X.iloc[a].index]).isdisjoint(groups[self.X.iloc[b].index]))
             seen.extend(b)
         self.assertEqual(sorted(seen), list(range(len(self.X))))
@@ -71,7 +79,33 @@ class PracticeTests(unittest.TestCase):
         self.assertLessEqual(np.triu(original.corr().abs(), 1).max(), 0.80)
 
     def test_grid_and_saved_predictions(self):
-        search = p.search_models(self.X, self.y)
+        # Observe the actual GridSearchCV fits, including its final refit.
+        stages = [p.Cleaner, p.StandardScaler, p.CategoryEncoder, p.SelectFeatures]
+        observed = {stage: Counter() for stage in stages}
+
+        def trace(stage):
+            original = stage.fit
+
+            def checked_fit(instance, X, y=None, **kwargs):
+                observed[stage][tuple(X.index)] += 1
+                self.assertTrue(X.index.intersection(self.holdout.index).empty)
+                if stage is p.SelectFeatures:
+                    pd.testing.assert_series_equal(y, self.y.loc[X.index])
+                    self.assertNotIn("survived", X)
+                return original(instance, X, y, **kwargs)
+
+            return checked_fit
+
+        with ExitStack() as stack:
+            for stage in stages:
+                stack.enter_context(patch.object(stage, "fit", trace(stage)))
+            search = p.search_models(self.X, self.y)
+
+        expected_fits = Counter({tuple(self.X.index): 1})
+        for train, _ in p.folds(self.X, self.y):
+            expected_fits[tuple(self.X.index[train])] += 9
+        for stage, rows in observed.items():
+            self.assertEqual(rows, expected_fits, stage.__name__)
         table = p.comparison(search)
         self.assertEqual(table.shape[0], 9)
         self.assertEqual(search.n_splits_, 5)
@@ -93,8 +127,44 @@ class PracticeTests(unittest.TestCase):
     def test_invalid_input(self):
         with self.assertRaises(ValueError):
             p.predict([{"age": 25}])
-        with self.assertRaises(ValueError):
-            p.predict([dict(p.SAMPLES[0], embarked="unknown")])
+
+    def test_unseen_categories_after_reload(self):
+        model = joblib.load(p.MODEL)
+        prep = model[:-1]
+        expected = prep.transform(self.X)
+        batch = pd.DataFrame([p.SAMPLES[0], dict(p.SAMPLES[0], embarked="new"),
+                              dict(p.SAMPLES[0], sex="new"), dict(p.SAMPLES[1], embarked="new", sex="new")])
+        state = joblib.hash(model)
+        with warnings.catch_warnings(record=True) as notices:
+            warnings.simplefilter("always")
+            result = prep.transform(batch)
+        self.assertEqual(len(notices), 2)
+        for column in ("sex", "embarked"):
+            self.assertTrue(any(f"Unseen {column}" in str(w.message) for w in notices))
+            features = [name for name in result if name.startswith(column + "_")]
+            self.assertTrue(features)
+            for row in batch.index[batch[column] == "new"]:
+                np.testing.assert_allclose(result.loc[row, features], expected[features].mean())
+        self.assertTrue(result.columns.equals(expected.columns))
+        self.assertTrue(np.isfinite(result).all().all())
+        self.assertEqual(joblib.hash(model), state)
+        with self.assertWarnsRegex(UserWarning, "Unseen"):
+            predictions = p.predict(batch)
+        self.assertEqual(len(predictions), len(batch))
+        self.assertEqual(predictions[0], p.predict([p.SAMPLES[0]])[0])
+
+    def test_fold_only_category_uses_training_proportions(self):
+        train, validation = p.folds(self.X, self.y)[0]
+        x = self.X.copy()
+        x.loc[x.index[validation], "embarked"] = "validation_only"
+        prep = p.preprocessing().fit(x.iloc[train], self.y.iloc[train])
+        fitted = prep.transform(x.iloc[train])
+        with self.assertWarnsRegex(UserWarning, "Unseen embarked"):
+            transformed = prep.transform(x.iloc[validation])
+        self.assertTrue(fitted.columns.equals(transformed.columns))
+        self.assertNotIn("embarked_validation_only", fitted)
+        for col in ("embarked_Q", "embarked_S"):
+            np.testing.assert_allclose(transformed[col], fitted[col].mean())
 
     def test_notebook_outputs(self):
         for week, expected in enumerate([3, 1, 2], start=1):

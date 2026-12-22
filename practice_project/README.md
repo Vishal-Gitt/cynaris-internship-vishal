@@ -8,13 +8,13 @@ The notebooks ran on Windows with Python 3.14.6. The project uses seed 42 for th
 
 ### Local input and reproducibility
 
-This source snapshot excludes the CSVs, fitted model, saved notebook outputs and machine-specific handoff. The original local run used a ten-column extract from the Week 1 lesson. To reproduce that run, place the existing authorized copy of `w1d4/titanic.csv` at `practice_project/data/titanic.csv`.
+The Git snapshot excludes the CSVs, fitted model, saved notebook outputs and machine-specific handoff. The original local run used a ten-column extract from the Week 1 lesson. To reproduce that run, place the existing authorized copy of `w1d4/titanic.csv` at `practice_project/data/titanic.csv`.
 
 The input has 1,309 passenger rows. Its columns are pclass, survived, age, sibsp, parch, fare, sex, embarked, cabin and home_destination. The SHA-256 of the exact local file is `bd010bd2ea79957e704489f423f6326422e0362810b37265dc14f5bc844867ad`.
 
 The lesson attributes the extract to Frank E. Harrell Jr. and Thomas Cason, Vanderbilt Biostatistics, [OpenML Titanic 40945, version 1](https://www.openml.org/d/40945). The [OpenML metadata](https://www.openml.org/api/v1/json/data/40945) lists the licence as “Public”. Explicit redistribution terms for this extract remain unverified. Keep passenger records, generated data and rendered notebook outputs local pending clarification.
 
-Use this folder as the working directory with the existing Python kernel and [recorded versions](requirements.txt). Run each notebook from the first cell and save it with outputs locally. Week 2 reconstructs the cleaned export. Week 3 trains and saves the complete fitted pipeline. The tests check those generated files and the saved notebook outputs, so run them after completing all three notebooks. The reported metrics describe the original local run.
+Use this folder as the working directory with the existing Python kernel and [recorded versions](requirements.txt). Run each notebook from the first cell and save it with outputs locally. Week 2 reconstructs the cleaned export. Week 3 trains and saves the complete fitted pipeline. The tests check those generated files and the saved notebook outputs, so run them after completing all three notebooks. The reported metrics come from the local run.
 
 The logistic regression grid uses `model__alpha`. The prefix refers to the pipeline step named `model`. In [scikit-learn 1.10.0](https://scikit-learn.org/1.10/modules/generated/sklearn.linear_model.LogisticRegression.html), `LogisticRegression` accepts `alpha` directly. The training run evaluated 10, 1 and 0.1 and selected 10 for this classifier. Use the pinned environment to reproduce the search.
 
@@ -39,13 +39,13 @@ The examples return `[1 0]`. A 1 predicts survival and a 0 predicts death. The e
 
 ## Data and leakage checks
 
-The seven prediction fields are `pclass`, `age`, `sibsp`, `parch`, `fare`, `sex` and `embarked`. Supply each field. Missing numeric values use training medians and missing text uses training modes. The encoder expects the observed categories, female or male and C, Q or S. Unseen categories raise an error.
+The seven prediction fields are `pclass`, `age`, `sibsp`, `parch`, `fare`, `sex` and `embarked`. Supply each field. Missing numeric values use training medians and missing text uses training modes. The encoder learns categories separately for sex and port. When a value is unfamiliar, it warns and replaces only that field’s indicators with their training proportions. For example, an unseen port gets the fitted shares of Q and S. This keeps the feature columns stable and avoids silently assigning the passenger to reference port C. These fractional values are a fallback. Accuracy on genuinely new categories is unknown.
 
 There are 1,080 distinct profiles across those seven fields. A seeded grouped split keeps each profile together. Survival is 400/1,047 in training and 100/262 in testing. The same grouping rule applies to the five training folds. Different profiles may still belong to one family because ticket and family identifiers are unavailable.
 
 ## Week 1 CIA follow-up · 22 December 2026 (IST)
 
-All five conversations took place on 22 December 2026. The labels identify the [Week 1 exercises](week1.ipynb) revisited.
+On 22 December 2026, two later CIA messages covered the five Week 1 topics. The first covered D1–D3 together and the second covered D4–D5 together. The day labels below identify the exercises revisited.
 
 - **W1D1 · NumPy arrays.** Vectorized operations can run faster than Python loops. Contiguous arrays with a fixed numeric dtype can also use less memory than Python lists of numbers.
 - **W1D2 · Inspecting the CSV.** Checking dtypes and null counts helps spot columns parsed as the wrong type and values that are missing.
@@ -55,7 +55,7 @@ All five conversations took place on 22 December 2026. The labels identify the [
 
 ## Week 2 CIA follow-up · 22 December 2026 (IST)
 
-These four insights came from follow-up discussions on 22 December 2026. The labels refer to the [Week 2 exercises](week2.ipynb) revisited.
+These four insights were recorded as follow-ups on 22 December 2026. The labels refer to the [Week 2 exercises](week2.ipynb) revisited.
 
 - **W2D1 · Missing values.** In skewed data, extreme values have less influence on the median than on the mean.
 - **W2D2 · Categorical encoding.** One-hot encoding avoids imposing an artificial order on nominal categories.
@@ -65,6 +65,14 @@ These four insights came from follow-up discussions on 22 December 2026. The lab
 ### Previously documented W2D5 insight
 
 **W2D5 CIA insight.** Fitting a preprocessor on all rows would let test data influence the values learned during training. Fit it on training rows, then transform test rows without refitting. Here the grid search repeats that process inside each fold, including feature selection. The cleaned CSV is a record of the cleaning exercise and includes the target. Training starts from the raw CSV every time.
+
+### Later discussion of Titanic preprocessing
+
+On 22 December 2026, CIA gave general guidance on the Titanic approach. It recommended fitting correlation selection only on training rows, using a pipeline and handling unseen categories. Its row count lacked supporting evidence, so all counts here come from the local CSV. The response did not inspect or approve the source code. Whether the Full Stack Mentor reviewed the source before the original W2D5 lesson commit remains unverified.
+
+### How the split was checked
+
+The test suite traces the row indices used by the cleaner, scaler, categorical encoder and correlation selector in the actual grid search. Each step fits nine times on each of five training folds and once on all 1,047 training rows for the selected model. The selector also receives the matching training labels. No holdout rows enter these fits. Tests cover categories seen only in validation, new values after loading the saved pipeline, and missing required fields.
 
 ## What the models showed
 
@@ -82,7 +90,7 @@ The unbounded forest is a useful warning. It classified about 97% of its trainin
 
 ## Week 3 CIA follow-up · 22 December 2026 (IST)
 
-All five exchanges took place on 22 December 2026. The day numbers identify the topics revisited. The [Week 3 notebook](week3.ipynb) connects each takeaway to its corresponding results.
+On 22 December 2026, three later CIA messages covered the five Week 3 topics. The first covered D1, the second covered D2, and the third covered D3–D5 together. The day labels below identify the exercises revisited. The [Week 3 notebook](week3.ipynb) connects each takeaway to its corresponding results.
 
 | Topic | Takeaway |
 | --- | --- |
