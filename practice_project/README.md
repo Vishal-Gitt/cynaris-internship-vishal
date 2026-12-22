@@ -6,9 +6,19 @@ This folder covers the first three weeks of the [Cynaris practice project](https
 
 The notebooks ran on Windows with Python 3.14.6. The project uses seed 42 for the grouped train/test split, the five validation folds, the decision tree and the random forest.
 
+### Week 3 model
+
+[titanic_model.pkl](titanic_model.pkl) contains the fitted preprocessing steps and the depth-8 random forest. With the matching [practice.py](practice.py) and [recorded versions](requirements.txt), the two example predictions work without the source CSV. Run this from the practice folder.
+
+```powershell
+python -B -c "from practice import SAMPLES, predict; print(predict(SAMPLES))"
+```
+
+Only load a trusted joblib file. The SHA-256 of the tested artifact is `abc96cd997b950fdb91ee1eb36d87fd58de88035cc2ca3dd5c8e26efe486fc8a`.
+
 ### Local input and reproducibility
 
-The Git snapshot excludes the CSVs, fitted model, saved notebook outputs and machine-specific handoff. The original local run used a ten-column extract from the Week 1 lesson. To reproduce that run, place the existing authorized copy of `w1d4/titanic.csv` at `practice_project/data/titanic.csv`.
+The repository includes the fitted model. The source CSV, cleaned export, saved notebook outputs and machine-specific handoff stay outside this practice branch. The original local run used a ten-column extract from the Week 1 lesson. To reproduce that run, place the existing authorized [Week 1 lesson extract](https://github.com/Vishal-Gitt/cynaris-internship-vishal/blob/638e9613c56be79c9483120e900eae5544277deb/w1d4/titanic.csv) at `practice_project/data/titanic.csv`.
 
 The input has 1,309 passenger rows. Its columns are pclass, survived, age, sibsp, parch, fare, sex, embarked, cabin and home_destination. The SHA-256 of the exact local file is `bd010bd2ea79957e704489f423f6326422e0362810b37265dc14f5bc844867ad`.
 
@@ -18,11 +28,10 @@ Use this folder as the working directory with the existing Python kernel and [re
 
 The logistic regression grid uses `model__alpha`. The prefix refers to the pipeline step named `model`. In [scikit-learn 1.10.0](https://scikit-learn.org/1.10/modules/generated/sklearn.linear_model.LogisticRegression.html), `LogisticRegression` accepts `alpha` directly. The training run evaluated 10, 1 and 0.1 and selected 10 for this classifier. Use the pinned environment to reproduce the search.
 
-From this folder in PowerShell, with the existing project environment active, run the following commands. When using the copy in the repository, you can replace `python` with `..\.venv\Scripts\python.exe`.
+From this folder in PowerShell, with the existing project environment active, run the following command. When using the copy in the repository, you can replace `python` with `..\.venv\Scripts\python.exe`.
 
 ```powershell
 python -B -m unittest -v
-python -B -c "from practice import SAMPLES, predict; print(predict(SAMPLES))"
 ```
 
 The examples return `[1 0]`. A 1 predicts survival and a 0 predicts death. The examples are synthetic and have no verified outcomes. Only load a trusted model file. The saved pipeline needs the accompanying Python module and compatible package versions.
