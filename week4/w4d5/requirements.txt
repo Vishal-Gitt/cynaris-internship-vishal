@@ -1,0 +1,2 @@
+-r ../practice_project/requirements.txt
+scipy==1.14.1
