@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WEEK4 = HERE.parent
-PROJECT = WEEK4 / "practice_project"
+PROJECT = WEEK4.parent / "practice_project"
 sys.path.insert(0, str(WEEK4))
 sys.path.insert(0, str(PROJECT))
 sys.path.insert(0, str(HERE))
@@ -44,10 +44,14 @@ class DeployTests:
 
 if __name__ == "__main__":
     t = DeployTests()
-    for name in dir(t):
+    failed = 0
+    for name in sorted(dir(t)):
         if name.startswith("test_"):
             try:
                 getattr(t, name)()
                 print(f"PASS {name}")
             except Exception as exc:  # noqa: BLE001
+                failed += 1
                 print(f"FAIL {name}: {exc}")
+    if failed:
+        raise SystemExit(1)
