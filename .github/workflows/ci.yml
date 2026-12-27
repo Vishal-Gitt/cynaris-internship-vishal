@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, feat/aiml-W4-vishal ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  MPLBACKEND: Agg
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r week4/requirements.txt -r week4/w4d4/requirements.txt -r week4/w4d5/requirements.txt -r week4/w4d6/requirements.txt
+
+      - name: Fetch Titanic dataset
+        run: |
+          mkdir -p practice_project/data
+          curl -fsSL "https://raw.githubusercontent.com/Vishal-Gitt/cynaris-internship-vishal/638e9613c56be79c9483120e900eae5544277deb/w1d4/titanic.csv" -o practice_project/data/titanic.csv
+          echo "bd010bd2ea79957e704489f423f6326422e0362810b37265dc14f5bc844867ad  practice_project/data/titanic.csv" | sha256sum -c -
+
+      - name: Run Week 4 regression tests
+        run: python week4/"test week4.py" -v
+
+      - name: Run Day 4 API tests
+        run: python week4/w4d4/"test api.py" -v
+
+      - name: Run Day 5 drift tests
+        run: python week4/w4d5/"test drift.py" -v
+
+      - name: Run Day 6 deploy tests
+        run: python week4/w4d6/"test deploy.py" -v
+
+      - name: Run Day 4 smoke script
+        run: python week4/w4d4/w4d4.py
+
+      - name: Run Day 5 drift script
+        run: python week4/w4d5/w4d5.py
+
+      - name: Run Day 6 readiness script
+        run: python week4/w4d6/w4d6.py
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week4-charts
+          path: |
+            week4/w4d4/w4d4.png
+            week4/w4d5/w4d5.png
+            week4/w4d6/w4d6.png

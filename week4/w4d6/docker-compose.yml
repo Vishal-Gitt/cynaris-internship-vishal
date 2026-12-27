@@ -1,0 +1,21 @@
+# docker-compose.yml for local Week 4 API deployment.
+# Run from the repo root:
+#   docker-compose -f week4/w4d6/docker-compose.yml up --build
+
+services:
+  titanic-api:
+    build:
+      context: .
+      dockerfile: week4/w4d6/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./practice_project:/app/practice_project:ro
+    environment:
+      - MODEL_PATH=/app/practice_project/titanic_model.pkl
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped

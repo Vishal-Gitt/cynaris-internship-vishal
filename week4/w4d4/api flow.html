@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanic Survival API — Request Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem;
+    background: #f4f7fb;
+    color: #1a2744;
+    font-family: 'Geist', system-ui, sans-serif;
+  }
+  main { max-width: 960px; min-width: 0; margin: 0 auto; }
+  header { border-bottom: 1px solid #b7c3d4; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .context { color: #3d4f72; font: 500 0.75rem 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.4rem; }
+  h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em; margin: 0; color: #1a2744; }
+  .diagram-container { width: 100%; overflow-x: auto; border: 1px solid #b7c3d4; background: #f4f7fb; }
+  svg { display: block; width: 100%; min-width: 960px; }
+  .node-name { fill: #1a2744; font: 600 12px 'Geist', system-ui, sans-serif; text-anchor: middle; }
+  .node-name-accent { fill: #1b4f9c; font: 600 12px 'Geist', system-ui, sans-serif; text-anchor: middle; }
+  .sublabel { fill: #4a6285; font: 400 9px 'Geist Mono', ui-monospace, monospace; text-anchor: middle; }
+  .eyebrow { fill: #4a6285; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+  .eyebrow-accent { fill: #1b4f9c; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+  .arrow-label { fill: #3d4f72; font: 500 8px 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-anchor: middle; text-transform: uppercase; }
+  .note-text { fill: #3d4f72; font: 400 10px 'Geist Mono', ui-monospace, monospace; text-anchor: middle; }
+  .legend-text { fill: #3d4f72; font: 400 11px 'Geist', system-ui, sans-serif; }
+  @media print {
+    .diagram-container { overflow-x: visible; border: none; }
+    svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="context">Week 4 · Day 4 · Architecture</p>
+    <h1>Titanic Survival API — Request Flow</h1>
+  </header>
+  <div class="diagram-container">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="api-flow-title api-flow-desc">
+      <title id="api-flow-title">Titanic Survival API Request Flow</title>
+      <desc id="api-flow-desc">Architecture showing an HTTP client sending passenger JSON through Pydantic validation and FastAPI endpoints backed by the Titanic joblib pipeline loaded at startup, returning survival predictions or HTTP 422 errors.</desc>
+      <defs>
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="0.8" fill="rgba(26,39,68,0.12)"/>
+        </pattern>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+        </marker>
+      </defs>
+
+      <!-- Background -->
+      <rect x="0" y="0" width="960" height="600" fill="#f4f7fb"/>
+      <rect x="0" y="0" width="960" height="516" fill="url(#dots)"/>
+
+      <!-- Server zone -->
+      <rect x="224" y="116" width="468" height="332" rx="8" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.18)" stroke-width="1"/>
+      <rect x="236" y="120" width="136" height="16" rx="2" fill="#f4f7fb"/>
+      <text x="304" y="132" class="eyebrow" text-anchor="middle">FASTAPI SERVICE</text>
+
+      <!-- Connectors (drawn before nodes) -->
+      <!-- N1 -> N2 -->
+      <line x1="176" y1="220" x2="248" y2="220" stroke="#1b4f9c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <rect x="184" y="200" width="56" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="212" y="209" class="arrow-label">JSON REQ</text>
+
+      <!-- N2 -> N3 -->
+      <line x1="396" y1="220" x2="468" y2="220" stroke="#1b4f9c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <rect x="408" y="200" width="48" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="432" y="209" class="arrow-label">VALID</text>
+
+      <!-- N3 -> N4 -->
+      <line x1="624" y1="220" x2="772" y2="220" stroke="#1b4f9c" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <rect x="656" y="200" width="84" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="698" y="209" class="arrow-label">SCORE + WARN</text>
+
+      <!-- N2 -> N6 (validation error branch) -->
+      <line x1="324" y1="260" x2="324" y2="340" stroke="#3d4f72" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <rect x="332" y="292" width="56" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="360" y="301" class="arrow-label">INVALID</text>
+
+      <!-- N6 -> N1 (422 reply, L-path left then up) -->
+      <path d="M 248,380 H 116 Q 108,380 108,372 V 260" fill="none" stroke="#3d4f72" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <rect x="140" y="360" width="76" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="178" y="369" class="arrow-label">422 DETAIL</text>
+
+      <!-- N3 -> N5 (call predict_proba) -->
+      <line x1="520" y1="260" x2="520" y2="340" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <rect x="436" y="292" width="76" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="474" y="301" class="arrow-label">PREDICT</text>
+
+      <!-- N5 -> N3 (startup load + proba) -->
+      <line x1="572" y1="340" x2="572" y2="260" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <rect x="580" y="292" width="92" height="12" rx="2" fill="#f4f7fb"/>
+      <text x="626" y="301" class="arrow-label">STARTUP LOAD</text>
+
+      <!-- N1: HTTP Client -->
+      <rect x="40" y="180" width="136" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="40" y="180" width="136" height="80" rx="6" fill="rgba(61,79,114,0.08)" stroke="#4a6285" stroke-width="1"/>
+      <rect x="48" y="188" width="44" height="12" rx="2" fill="none" stroke="rgba(74,98,133,0.45)" stroke-width="0.8"/>
+      <text x="70" y="197" class="eyebrow" text-anchor="middle">INPUT</text>
+      <text x="108" y="224" class="node-name">HTTP Client</text>
+      <text x="108" y="240" class="sublabel">curl · /docs</text>
+
+      <!-- N2: Pydantic Schema -->
+      <rect x="248" y="180" width="148" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="248" y="180" width="148" height="80" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+      <rect x="256" y="188" width="56" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.35)" stroke-width="0.8"/>
+      <text x="284" y="197" class="eyebrow" text-anchor="middle">SCHEMA</text>
+      <text x="322" y="224" class="node-name">Pydantic Input</text>
+      <text x="322" y="240" class="sublabel">bounds · normalize</text>
+
+      <!-- N3: FastAPI Handler (focal) -->
+      <rect x="468" y="180" width="156" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="468" y="180" width="156" height="80" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1.4"/>
+      <rect x="476" y="188" width="44" height="12" rx="2" fill="none" stroke="rgba(27,79,156,0.50)" stroke-width="0.8"/>
+      <text x="498" y="197" class="eyebrow-accent" text-anchor="middle">ROUTE</text>
+      <text x="546" y="224" class="node-name-accent">FastAPI App</text>
+      <text x="546" y="240" class="sublabel">/health · /predict</text>
+
+      <!-- N4: JSON Response -->
+      <rect x="772" y="180" width="148" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="772" y="180" width="148" height="80" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+      <rect x="780" y="188" width="52" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.35)" stroke-width="0.8"/>
+      <text x="806" y="197" class="eyebrow" text-anchor="middle">OUTPUT</text>
+      <text x="846" y="224" class="node-name">JSON Reply</text>
+      <text x="846" y="240" class="sublabel">200 OK · /batch</text>
+
+      <!-- N6: 422 Validation Error -->
+      <rect x="248" y="340" width="148" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="248" y="340" width="148" height="80" rx="6" fill="rgba(26,39,68,0.03)" stroke="rgba(26,39,68,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      <rect x="256" y="348" width="44" height="12" rx="2" fill="none" stroke="rgba(61,79,114,0.40)" stroke-width="0.8"/>
+      <text x="278" y="357" class="eyebrow" text-anchor="middle">GUARD</text>
+      <text x="322" y="384" class="node-name">HTTP 422 Reply</text>
+      <text x="322" y="400" class="sublabel">invalid field error</text>
+
+      <!-- N5: Model Artifact -->
+      <rect x="468" y="340" width="156" height="80" rx="6" fill="#f4f7fb"/>
+      <rect x="468" y="340" width="156" height="80" rx="6" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+      <rect x="476" y="348" width="48" height="12" rx="2" fill="none" stroke="rgba(61,79,114,0.45)" stroke-width="0.8"/>
+      <text x="500" y="357" class="eyebrow" text-anchor="middle">MODEL</text>
+      <text x="546" y="384" class="node-name">Titanic Pipeline</text>
+      <text x="546" y="400" class="sublabel">titanic_model.pkl</text>
+
+      <!-- Operational note -->
+      <text x="480" y="480" class="note-text">Missing or unreadable MODEL_PATH returns HTTP 503 on all routes without exposing paths or tracebacks.</text>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="516" x2="920" y2="516" stroke="rgba(26,39,68,0.16)" stroke-width="0.8"/>
+      <text x="40" y="556" class="eyebrow">LEGEND</text>
+
+      <rect x="120" y="544" width="24" height="16" rx="3" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1.4"/>
+      <text x="152" y="556" class="legend-text">Primary route handler</text>
+
+      <rect x="332" y="544" width="24" height="16" rx="3" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+      <text x="364" y="556" class="legend-text">Validation / output</text>
+
+      <rect x="528" y="544" width="24" height="16" rx="3" fill="rgba(26,39,68,0.05)" stroke="#3d4f72" stroke-width="1"/>
+      <text x="560" y="556" class="legend-text">Saved joblib artifact</text>
+
+      <line x1="736" y1="552" x2="768" y2="552" stroke="#3d4f72" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <text x="776" y="556" class="legend-text">Validation error path</text>
+    </svg>
+  </div>
+</main>
+</body>
+</html>

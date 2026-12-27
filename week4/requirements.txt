@@ -1,0 +1,2 @@
+-r ../practice_project/requirements.txt
+langgraph==1.3.2
