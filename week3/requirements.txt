@@ -1,0 +1,7 @@
+Pillow==10.4.0
+numpy==1.26.4
+scikit-learn==1.7.1
+
+# Optional for real ResNet-18 training once dataset & mentor scope are confirmed:
+# torch
+# torchvision
