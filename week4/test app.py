@@ -199,5 +199,39 @@ class ServiceTests(unittest.TestCase):
             self.assertFalse(cam_body["gradcam_shortcut_warning"])
 
 
+class GradioAndPackTests(unittest.TestCase):
+    def test_gradio_demo_builds_and_predicts_with_pack_bundle(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("gradio_app", HERE / "gradio app.py")
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        mode, backend, metrics = mod.load_active_backend()
+        self.assertEqual(mode, "pack")
+        self.assertIsNotNone(backend)
+        self.assertIsNotNone(metrics)
+        self.assertFalse(metrics["real_clinical_data"])
+
+        # Empty input returns safe message
+        scores_empty, img_empty, note_empty = mod.predict_image(None)
+        self.assertEqual(scores_empty, {})
+        self.assertIsNone(img_empty)
+        self.assertIn("Upload", note_empty)
+
+        # Real PIL input produces normalized probabilities + overlay + synthetic warning
+        sample = Image.new("L", (224, 224), 120)
+        scores, overlay, note = mod.predict_image(sample, show_overlay=True)
+        self.assertEqual(set(scores.keys()), {"normal", "pattern_a", "pattern_b"})
+        self.assertAlmostEqual(sum(scores.values()), 1.0, places=3)
+        self.assertEqual(overlay.size, (224, 224))
+        self.assertIn("SYNTHETIC PACK DEMO ONLY", note)
+
+        demo = mod.build_demo()
+        self.assertEqual(demo.title, "MedScan Diagnostics — Week 4 Gradio Demo")
+
+
 if __name__ == "__main__":
     unittest.main()
