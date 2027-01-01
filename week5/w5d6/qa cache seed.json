@@ -1,0 +1,22 @@
+[
+  {"question": "What is quantisation in local models?", "answer": "Quantisation shrinks weight precision (such as 16-bit to 4-bit) to cut memory use with small quality trade-offs."},
+  {"question": "Which port does Ollama listen on by default?", "answer": "Ollama serves its local REST API on http://127.0.0.1:11434."},
+  {"question": "What is the difference between model and prompt parameters?", "answer": "Model parameters are trained weights; prompt parameters like temperature and top_p control sampling at runtime."},
+  {"question": "Why run a model locally instead of a cloud API?", "answer": "Local execution removes per-token bills, works offline, and keeps sensitive inputs on device."},
+  {"question": "How does cosine similarity work?", "answer": "Cosine similarity computes the cosine of the angle between two vectors so length differences do not dominate ranking."},
+  {"question": "What is an embedding?", "answer": "An embedding maps text into a dense vector where related meanings sit close together."},
+  {"question": "How do embeddings differ from one-hot encoding?", "answer": "One-hot vectors are sparse and treat all tokens as orthogonal, while dense embeddings capture semantic similarity."},
+  {"question": "When should I pick ChromaDB over FAISS?", "answer": "Pick ChromaDB for quick persistent local setup with metadata filtering; pick FAISS for raw high-scale vector speed."},
+  {"question": "Why use overlapping chunks?", "answer": "Overlap keeps context intact across chunk boundaries so facts split at an edge stay searchable."},
+  {"question": "What is metadata filtering in vector search?", "answer": "Metadata filtering restricts search to matching tags such as topic, source, or year before ranking."},
+  {"question": "What does MMR reranking improve?", "answer": "Maximal marginal relevance balances relevance with diversity so top results do not repeat the same passage."},
+  {"question": "How does a system prompt help?", "answer": "A system prompt sets role, format constraints, and safety boundaries before user questions arrive."},
+  {"question": "Why set temperature to zero for JSON extraction?", "answer": "Near-zero temperature reduces randomness so structured keys and grounded facts stay consistent."},
+  {"question": "What is prompt injection?", "answer": "Prompt injection embeds hidden override instructions inside untrusted text to hijack model behavior."},
+  {"question": "How does semantic caching reduce cost?", "answer": "It stores query vectors and answers, returning a cached reply when a new query scores >= 0.92 cosine similarity."},
+  {"question": "What is prompt compression?", "answer": "Prompt compression drops redundant tokens so prompts cost fewer input tokens while keeping key facts."},
+  {"question": "What is model routing?", "answer": "Model routing sends simple requests to cheap or local tiers and reserves flagship tiers for hard queries."},
+  {"question": "Why measure tokens explicitly instead of word count?", "answer": "Pricing is billed per token (~4 chars on average), and punctuation or code tokenizes differently from prose."},
+  {"question": "What is a grounded RAG answer?", "answer": "A grounded answer relies on retrieved excerpts with citations and abstains when evidence is missing."},
+  {"question": "Why group cross-validation splits by patient?", "answer": "Patient grouping prevents images from the same person appearing in both train and validation folds."}
+]

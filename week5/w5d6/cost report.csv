@@ -1,0 +1,6 @@
+tier,input_usd_per_1m,output_usd_per_1m,baseline_daily_inr,optimised_daily_inr,savings_pct
+Flagship-A ($5/$15),5.0,15.0,40375.0,12686.25,68.58
+Balanced-B ($3/$15),3.0,15.0,26775.0,9524.25,64.43
+Fast-C ($0.15/$0.60),0.15,0.6,1275.0,428.4,66.4
+Economy-D ($0.10/$0.40),0.1,0.4,850.0,285.6,66.4
+Blended Routed (70/30),blended,blended,40375.0,4105.76,89.83

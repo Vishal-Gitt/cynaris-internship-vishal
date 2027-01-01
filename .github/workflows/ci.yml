@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, feat/aiml-W5-vishal ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Week 5 dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r week5/requirements.txt
+
+      - name: Run Week 5 unit tests
+        run: |
+          python "week5/w5d1/test w5d1.py" -v
+          python "week5/w5d2/test w5d2.py" -v
+          python "week5/w5d3/test w5d3.py" -v
+          python "week5/w5d4/test w5d4.py" -v
+          python "week5/w5d5/test w5d5.py" -v
+          python "week5/w5d6/test w5d6.py" -v
+
+      - name: Run Week 5 smoke scripts
+        run: |
+          python "week5/w5d2/prompt lab.py"
+          python "week5/w5d3/vector store.py"
+          python "week5/w5d4/semantic search.py"
+          python "week5/w5d5/qa bot.py" --status
+          python "week5/w5d6/semantic cache.py"
+          python "week5/w5d6/cost audit.py"

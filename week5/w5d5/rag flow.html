@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Q&amp;A Bot Architecture</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, -apple-system, sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Geist Mono', ui-monospace, Consolas, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .frame { max-width: 1040px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.25rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture &middot; Week 5 Local Q&amp;A Pipeline</p>
+    <h1>Local Q&amp;A Bot: Retrieval, Caching, and Ollama Fallback</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rag-flow-title rag-flow-desc">
+        <title id="rag-flow-title">Local Q&amp;A Bot Architecture</title>
+        <desc id="rag-flow-desc">Documents are chunked and stored in a vector index, while incoming queries pass through safety checks and semantic caching before grounded retrieval and local Ollama generation or retrieval-only fallback.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Zones (drawn before arrows and nodes) -->
+        <rect x="228" y="48" width="388" height="144" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="240" y="52" width="144" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="312" y="61" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">INGESTION &amp; INDEXING</text>
+
+        <rect x="28" y="232" width="908" height="144" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="40" y="236" width="164" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="122" y="245" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">QUERY &amp; GROUNDED ANSWER</text>
+
+        <!-- Connectors (drawn before nodes) -->
+        <line x1="380" y1="128" x2="432" y2="128" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="512" y1="168" x2="512" y2="272" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <line x1="180" y1="312" x2="232" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="380" y1="312" x2="432" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="592" y1="312" x2="644" y2="312" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <line x1="784" y1="312" x2="824" y2="312" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- Offline retrieval-only fallback path (orthogonal, dashed, outside Zone 2) -->
+        <path d="M 512,352 V 392 Q 512,400 520,400 H 864 Q 872,400 872,392 V 352"
+              fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- Arrow labels (opaque paper mask, 6-10px off stroke) -->
+        <rect x="384" y="106" width="44" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="406" y="116" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">UPSERT</text>
+
+        <rect x="520" y="204" width="68" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="554" y="214" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOP-3 HITS</text>
+
+        <rect x="184" y="290" width="44" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="206" y="300" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SCREEN</text>
+
+        <rect x="384" y="290" width="44" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="406" y="300" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MISS</text>
+
+        <rect x="596" y="290" width="44" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="618" y="300" fill="#2e5aa8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">/CHAT</text>
+
+        <rect x="788" y="290" width="32" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="804" y="300" fill="#2e5aa8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TEXT</text>
+
+        <rect x="644" y="408" width="96" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="692" y="418" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OFFLINE EXCERPTS</text>
+
+        <!-- Node 1: Knowledge Docs -->
+        <rect x="244" y="88" width="136" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="244" y="88" width="136" height="80" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="256" y="98" width="40" height="12" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+        <text x="276" y="107" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SOURCE</text>
+        <text x="312" y="132" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Knowledge Docs</text>
+        <text x="312" y="150" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 JSON / chunks</text>
+
+        <!-- Node 2: Vector Store (FOCAL 1) -->
+        <rect x="432" y="88" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="432" y="88" width="160" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <rect x="444" y="98" width="36" height="12" rx="2" fill="#f5f5f5" stroke="rgba(191,69,32,0.45)" stroke-width="0.8"/>
+        <text x="462" y="107" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">INDEX</text>
+        <text x="512" y="132" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Vector Store</text>
+        <text x="512" y="150" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ChromaDB / cosine</text>
+
+        <!-- Node 3: User Query -->
+        <rect x="48" y="272" width="132" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="48" y="272" width="132" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect x="60" y="282" width="36" height="12" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+        <text x="78" y="291" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">INPUT</text>
+        <text x="114" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">User Query</text>
+        <text x="114" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">qa bot.py --ask</text>
+
+        <!-- Node 4: Safety & Cache -->
+        <rect x="232" y="272" width="148" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="232" y="272" width="148" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="244" y="282" width="36" height="12" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+        <text x="262" y="291" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">GUARD</text>
+        <text x="306" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Safety &amp; Cache</text>
+        <text x="306" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sim &ge; 0.92 / TTL</text>
+
+        <!-- Node 5: Local Q&A Bot (FOCAL 2) -->
+        <rect x="432" y="272" width="160" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="432" y="272" width="160" height="80" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <rect x="444" y="282" width="32" height="12" rx="2" fill="#f5f5f5" stroke="rgba(191,69,32,0.45)" stroke-width="0.8"/>
+        <text x="460" y="291" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">CORE</text>
+        <text x="512" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Local Q&amp;A Bot</text>
+        <text x="512" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">grounded prompt</text>
+
+        <!-- Node 6: Ollama Runtime (optional dashed) -->
+        <rect x="644" y="272" width="140" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="644" y="272" width="140" height="80" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="656" y="282" width="44" height="12" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/>
+        <text x="678" y="291" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">LOCAL</text>
+        <text x="714" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Ollama Runtime</text>
+        <text x="714" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">127.0.0.1:11434</text>
+
+        <!-- Node 7: Cited Reply -->
+        <rect x="824" y="272" width="96" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="824" y="272" width="96" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="836" y="282" width="32" height="12" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.18)" stroke-width="0.8"/>
+        <text x="852" y="291" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OUT</text>
+        <text x="872" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cited Reply</text>
+        <text x="872" y="334" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[doc-id]</text>
+
+        <!-- Legend strip (outside diagram area) -->
+        <rect x="48" y="440" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+        <text x="68" y="448" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Focal component</text>
+
+        <rect x="192" y="440" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="212" y="448" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Deterministic step</text>
+
+        <rect x="348" y="440" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.35)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="368" y="448" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Optional local server</text>
+
+        <line x1="528" y1="445" x2="556" y2="445" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="564" y="448" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">HTTP call</text>
+
+        <line x1="652" y1="445" x2="680" y2="445" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="688" y="448" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Offline fallback</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
