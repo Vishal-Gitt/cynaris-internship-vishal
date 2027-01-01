@@ -1,0 +1,10 @@
+[
+  {"query": "How does four-bit quantisation reduce RAM usage?", "expected_ids": ["doc-02"], "where": {"topic": "local-runtime"}},
+  {"query": "Why keep private prompts running locally on port 11434?", "expected_ids": ["doc-01", "doc-04"], "where": null},
+  {"query": "Which sampling parameter keeps JSON output deterministic?", "expected_ids": ["doc-07"], "where": {"topic": "prompting"}},
+  {"query": "How do cosine similarity vectors help semantic search?", "expected_ids": ["doc-10", "doc-09"], "where": {"topic": "retrieval"}},
+  {"query": "Difference between ChromaDB metadata filtering and FAISS", "expected_ids": ["doc-11", "doc-13"], "where": null},
+  {"query": "Prevent patient leakage across training and validation splits", "expected_ids": ["doc-16"], "where": {"topic": "evaluation"}},
+  {"query": "Calibration metric using squared error on predicted probabilities", "expected_ids": ["doc-17"], "where": null},
+  {"query": "Save inference spend with semantic cache cosine threshold 0.92", "expected_ids": ["doc-19"], "where": {"topic": "cost-and-ops"}}
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "p1",
+    "style": "zero_shot",
+    "system": "You are a concise ML tutor. Answer in under 3 sentences.",
+    "user": "What is the difference between a model parameter and a prompt parameter?",
+    "options": {"temperature": 0.2, "top_p": 0.9, "num_predict": 160},
+    "expected_keys": []
+  },
+  {
+    "id": "p2",
+    "style": "role_grounded",
+    "system": "Answer strictly using the supplied facts. If missing, say not found.",
+    "user": "Context: Cosine similarity ranges from -1 to 1 and compares vector direction. Question: What does cosine similarity measure?",
+    "options": {"temperature": 0.0, "top_p": 0.9, "num_predict": 120},
+    "expected_keys": []
+  },
+  {
+    "id": "p3",
+    "style": "few_shot",
+    "system": "Classify each task as local or cloud and explain in one short sentence.",
+    "examples": [
+      ["Draft private clinic notes offline", "local — keeps sensitive text on device."],
+      ["Summarize 200k-token public annual report", "cloud — exceeds small local context window."]
+    ],
+    "user": "Classify: Run daily patient triage note lookup inside hospital LAN.",
+    "options": {"temperature": 0.1, "top_p": 0.85, "num_predict": 100},
+    "expected_keys": []
+  },
+  {
+    "id": "p4",
+    "style": "json_schema",
+    "system": "Return ONLY valid JSON with keys summary, risks, next_step.",
+    "user": "Summarize 4-bit quantisation for a 3B local model running on a laptop CPU.",
+    "options": {"temperature": 0.0, "top_p": 0.9, "num_predict": 220},
+    "expected_keys": ["summary", "risks", "next_step"]
+  },
+  {
+    "id": "p5",
+    "style": "concise_vs_stepwise",
+    "system": "List exactly 3 numbered checks before trusting a local RAG answer.",
+    "user": "How do I verify a retrieval-grounded response before sharing it?",
+    "options": {"temperature": 0.2, "top_p": 0.9, "num_predict": 200},
+    "expected_keys": []
+  }
+]
