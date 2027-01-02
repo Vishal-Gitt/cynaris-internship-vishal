@@ -13,4 +13,3 @@ Research and internship prototype for chest radiograph classification (**Normal*
 
 - **Mentor decision:** confirm 2-class Normal/Pneumonia vs. 3-class COVID-19 dataset scope and ROC-AUC definition.
 - **Dataset and weights:** no real `chest_xray` dataset, `torch`/`torchvision` installation or trained `.pt` checkpoint is present locally yet, so real test ROC-AUC (`≥ 0.87`) and COVID-19 FNR (`< 15%`) remain unmeasured.
-- **Cynaris portal:** connect Chrome remote debugging to check or update the portal directly.
