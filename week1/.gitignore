@@ -1,0 +1,15 @@
+/.venv/
+__pycache__/
+/.pytest_cache/
+/data/
+/artifacts/
+/.env
+
+# Keep source images, archives and trained weights out of Git.
+*.jpg
+*.jpeg
+*.png
+*.dcm
+*.zip
+*.pt
+*.pth
